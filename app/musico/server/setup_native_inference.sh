@@ -32,8 +32,11 @@ fi
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 
-/usr/bin/python3 -m pip install --disable-pip-version-check --no-cache-dir --target "$work/python" \
-  "$runtime==1.23.2" 'numpy==2.2.6'
+# Provision for the system Python used by the PHP inference handler.
+/usr/bin/python3 -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --target "$work/python" \
+  "$runtime==1.23.2; python_version < '3.14'" "numpy==2.2.6; python_version < '3.14'" \
+  "$runtime==1.24.4; python_version >= '3.14'" "numpy==2.3.5; python_version >= '3.14'"
+PYTHONPATH="$work/python" /usr/bin/python3 -c 'import numpy, onnxruntime'
 
 curl -fL --retry 3 \
   'https://huggingface.co/edgetools/umx-hq/resolve/87f26a5b2ed19488b5e453059a0a1d530423fe4a/vocals.onnx' \
