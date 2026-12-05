@@ -2,6 +2,7 @@ name: Test Deployment
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
     paths:
       - "app/**"
       - "app/*/app.tsv"
@@ -28,11 +29,7 @@ on:
       - "scripts/test_api.sh"
       - "scripts/test_openapi.sh"
       - "scripts/test_openapi_authenticated.sh"
-      - ".github/workflows/deploy-apps.yml"
-      - ".github/workflows/setup-nginx.yml"
-      - ".github/workflows/setup-server.yml"
-      - ".github/workflows/setup-postgresql.yml"
-      - ".github/workflows/test-deploy.yml"
+      - ".github/workflows/**"
   push:
     branches:
       - main
