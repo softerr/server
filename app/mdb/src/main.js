@@ -10,6 +10,8 @@ import { createOrderingController } from './ordering.js'
 import { createCsvController } from './csv.js'
 import { createChoiceController } from './choices.js'
 import { createTableController } from './table.js'
+import { readColumnFilters, writeColumnFilters } from './column-filters.js'
+import { readSort, writeSort } from './sort.js'
 import { createColumnDialog } from './column-dialog.js'
 import { createDeleteDialog } from './delete-dialog.js'
 
@@ -30,7 +32,8 @@ const shareIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 function renderDatabaseEditor(app, { requestJson, postJson, responseError, setStatus }) {
   const page = app.querySelector('#page')
-  const databaseId = Number(new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('id'))
+  const routeParams = new URLSearchParams(window.location.hash.slice('#database?'.length))
+  const databaseId = Number(routeParams.get('id'))
   if (!Number.isSafeInteger(databaseId) || databaseId < 1) {
     page.innerHTML = '<main class="mdb-page"><a class="back-button" href="#home">← Databases</a><p>Database not found.</p></main>'
     return
@@ -50,7 +53,7 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
             <input id="mdb-row-search" type="search" aria-label="Search rows" placeholder="Search rows" autocomplete="off" />
           </label>
           <button id="mdb-import-button" class="auth-button auth-button-secondary mdb-editor-tool" type="button" aria-label="Import CSV" title="Import CSV">${importCsvIcon}</button>
-          <button id="mdb-export-button" class="auth-button auth-button-secondary mdb-editor-tool" type="button" aria-label="Export CSV" title="Export CSV" disabled>${exportCsvIcon}</button>
+          <button id="mdb-export-button" class="auth-button auth-button-secondary mdb-editor-tool" type="button" aria-label="Export CSV" aria-haspopup="dialog" title="Export CSV" disabled>${exportCsvIcon}</button>
           <button id="mdb-suggestions-button" class="auth-button auth-button-secondary mdb-editor-tool" type="button" aria-label="Suggestions" title="Suggestions">${suggestionsIcon}<span class="mdb-suggestions-count" aria-hidden="true" hidden></span></button>
           <button id="mdb-share-button" class="auth-button auth-button-secondary mdb-editor-tool" type="button" aria-label="Share database" title="Share database" hidden>${shareIcon}</button>
           <div class="mdb-header-pager">
@@ -160,6 +163,17 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
         <button id="mdb-delete-confirm" class="auth-button auth-button-primary" type="button">Delete</button>
       </div>
     </dialog>
+    <dialog id="mdb-export-dialog" class="mdb-dialog" aria-labelledby="mdb-export-title">
+      <h2 id="mdb-export-title">Choose columns to export</h2>
+      <form id="mdb-export-form">
+        <label class="mdb-option"><input id="mdb-export-all" type="checkbox" />All columns</label>
+        <div id="mdb-export-columns" class="mdb-option-list" role="group" aria-label="Export columns"></div>
+        <div class="dialog-actions">
+          <button id="mdb-export-cancel" class="auth-button auth-button-secondary" type="button">Cancel</button>
+          <button class="auth-button auth-button-primary" type="submit">Export CSV</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="mdb-import-dialog" class="mdb-dialog mdb-import-dialog" aria-labelledby="mdb-import-title">
       <h2 id="mdb-import-title">Review CSV columns</h2>
       <p id="mdb-import-summary"></p>
@@ -203,8 +217,11 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
   let relationChoiceCaches = new Map()
   let refreshGeneration = 0
   let rowsReady = Promise.resolve()
-  let activeSort = null
-  let searchQuery = ''
+  let activeSort = readSort(routeParams)
+  let columnFilters = new Map()
+  let displayedRowsFiltered = false
+  searchInput.value = routeParams.get('q') ?? ''
+  let searchQuery = searchInput.value.trim()
   let pageOffset = 0
   let pageSize = pageSizeSelect.value === 'all' ? null : Number(pageSizeSelect.value)
   let pageTotal = 0
@@ -258,19 +275,72 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
     }
   })
 
+  function updateViewUrl({ pushHistory = false } = {}) {
+    writeSort(routeParams, activeSort)
+    if (searchQuery) routeParams.set('q', searchQuery)
+    else routeParams.delete('q')
+    const hash = `#database?${routeParams}`
+    if (window.location.hash === hash) return
+    if (pushHistory) window.history.pushState(window.history.state, '', hash)
+    else window.history.replaceState(window.history.state, '', hash)
+  }
+
+  function setActiveSort(sort, options) {
+    activeSort = sort
+    updateViewUrl(options)
+  }
+
+  function setColumnFilters(filters, options) {
+    columnFilters = filters
+    writeColumnFilters(routeParams, filters)
+    updateViewUrl(options)
+  }
+
+  setColumnFilters(readColumnFilters(routeParams))
+  async function applyColumnFilters(filters, columnId) {
+    setColumnFilters(filters, { pushHistory: true })
+    pageOffset = 0
+    if (await refresh({ preserveScroll: true }) && document.activeElement === document.body) {
+      tableArea.querySelector(`[data-filter-column="${columnId}"]`)?.focus({ preventScroll: true })
+    }
+  }
+
+  function hasRowFilters() {
+    return searchQuery !== '' || columnFilters.size > 0
+  }
+
+  function rowsCannotReorder() {
+    return allRowsLoading || activeSort !== null || hasRowFilters() || displayedRowsFiltered
+  }
+
+  function viewParameters() {
+    const params = new URLSearchParams()
+    if (searchQuery) params.set('q', searchQuery)
+    writeColumnFilters(params, columnFilters)
+    writeSort(params, activeSort)
+    return params
+  }
+
   let searchTimer = null
+  let newSearchEntry = true
   searchInput.addEventListener('input', () => {
-    searchQuery = searchInput.value.trim()
+    const next = searchInput.value.trim()
+    if (next === searchQuery) return
+    searchQuery = next
+    updateViewUrl({ pushHistory: newSearchEntry })
+    newSearchEntry = false
     pageOffset = 0
     clearTimeout(searchTimer)
     searchTimer = setTimeout(() => refresh(), 250)
   })
-  function clearSearch() {
-    if (searchInput.value === '') return
+  searchInput.addEventListener('blur', () => { newSearchEntry = true })
+  function clearRowFilters() {
+    if (!searchInput.value && !columnFilters.size) return
+    clearTimeout(searchTimer)
     searchInput.value = ''
     searchQuery = ''
+    setColumnFilters(new Map())
     pageOffset = 0
-    refresh()
   }
   pageSizeSelect.addEventListener('change', () => {
     pageSize = pageSizeSelect.value === 'all' ? null : Number(pageSizeSelect.value)
@@ -335,11 +405,10 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
   const { dragHandle, dropTarget } = createOrderingController({
     page, tableArea, endpoint, requestJson, responseError, setStatus, status, notice, pendingWrites,
     refresh, applyRowOrder: (oldIds, nextIds, movedId, offset, size) => {
-      if (pageOffset !== offset || pageSize !== size || activeSort !== null
-        || searchQuery !== '' || allRowsLoading) return false
+      if (pageOffset !== offset || pageSize !== size || rowsCannotReorder()) return false
       return currentTable?.reorderRows(oldIds, nextIds, movedId) ?? false
     },
-    rowsCannotReorder: () => allRowsLoading || activeSort !== null || searchQuery !== '',
+    rowsCannotReorder,
     getPageSize: () => pageSize, getPageOffset: () => pageOffset,
   })
 
@@ -355,7 +424,7 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
         saved(payload.value)
         const row = currentTable?.rows.get(rowId)
         if (row) row.values[columnId] = payload.value
-        if (activeSort?.columnId === columnId || searchQuery !== '') refresh()
+        if (activeSort?.columnId === columnId || hasRowFilters()) refresh()
         setStatus(status, '')
         notice.show('Saved.')
         return true
@@ -384,7 +453,7 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
 
   async function applyRowDeletion(rowId) {
     const table = currentTable
-    if (!table?.rows.has(rowId) || activeSort !== null || searchQuery !== '' || allRowsLoading
+    if (!table?.rows.has(rowId) || rowsCannotReorder()
       || loadedRows !== Math.min(pageSize ?? pageTotal, pageTotal - pageOffset)) return false
     const remainingTotal = pageTotal - 1
     if (pageSize !== null && pageOffset > 0 && pageOffset >= remainingTotal) return false
@@ -442,8 +511,8 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
   const { showTable } = createTableController({ page, endpoint, requestJson, responseError, notice,
     pendingWrites, tableArea, title, saveCell, openImageDialog, addChoiceControl,
     dragHandle, dropTarget, openColumnDialog, openDeleteDialog, createRow, refresh,
-    getActiveSort: () => activeSort, setActiveSort: (next) => { activeSort = next },
-    getSearchQuery: () => searchQuery, getAllRowsLoading: () => allRowsLoading,
+    getActiveSort: () => activeSort, setActiveSort,
+    hasRowFilters, rowsCannotReorder, applyColumnFilters,
     setPageOffset: (next) => { pageOffset = next },
     resetRelationCaches: () => { relationRefreshes = new Map(); relationChoiceCaches = new Map() },
   })
@@ -472,20 +541,27 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
     exportButton.disabled = true
     setStatus(status, '')
     try {
-      const parameters = new URLSearchParams({ limit: String(pageSize ?? 50), offset: String(pageOffset) })
-      if (searchQuery) parameters.set('q', searchQuery)
-      if (activeSort) {
-        parameters.set('sort_column_id', String(activeSort.columnId))
-        parameters.set('direction', activeSort.direction)
-      }
+      const parameters = viewParameters()
+      const requestedFilteredRows = hasRowFilters()
+      parameters.set('limit', String(pageSize ?? 50))
+      parameters.set('offset', String(pageOffset))
       const [[response, payload], [listResponse, listPayload]] = await Promise.all([
         requestJson('GET', `${endpoint}?${parameters}`), requestJson('GET', '/api/mdb/databases'),
       ])
       if (!page.isConnected || generation !== refreshGeneration) return false
       if (response.status === 400 && payload?.error === 'Invalid sort column' && activeSort) {
-        activeSort = null
+        setActiveSort(null)
         pageOffset = 0
         return refresh({ preserveScroll, revealRowId })
+      }
+      if (response.status === 400 && payload?.error === 'Invalid filter column') {
+        const filters = new Map(columnFilters)
+        for (const id of payload.column_ids) filters.delete(id)
+        if (filters.size < columnFilters.size) {
+          setColumnFilters(filters)
+          pageOffset = 0
+          return refresh({ preserveScroll, revealRowId })
+        }
       }
       if (!response.ok) throw new Error(responseError(response, payload))
       if (!listResponse.ok) throw new Error(responseError(listResponse, listPayload))
@@ -506,7 +582,8 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
       updatePageControls()
       const related = new Map()
       relatedDatabases = related
-      const table = showTable(payload, related)
+      displayedRowsFiltered = requestedFilteredRows
+      const table = showTable(payload, related, columnFilters)
       currentTable = table
       restoreTableView()
       const relatedIds = [...new Set(payload.columns.filter((column) => ['relation', 'multi_relation'].includes(column.type))
@@ -578,9 +655,8 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
   }
 
   createCsvController({ page, endpoint, requestJson, responseError, setStatus, notice, pendingWrites,
-    exportButton, refresh, clearSearch, getCurrentTable: () => currentTable,
-    getRefreshGeneration: () => refreshGeneration, getSearchQuery: () => searchQuery,
-    getActiveSort: () => activeSort, getDatabases: () => databases })
+    exportButton, refresh, clearRowFilters, getCurrentTable: () => currentTable,
+    getRefreshGeneration: () => refreshGeneration, viewParameters, getDatabases: () => databases })
 
   async function createRow(button) {
     if (button.disabled || !canEdit) return
@@ -594,15 +670,15 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
       if (!response.ok) throw new Error(responseError(response, payload))
       setStatus(status, '')
       const targetOffset = pageSize === null ? 0 : Math.floor((payload.position - 1) / pageSize) * pageSize
-      const canAppend = currentTable && !allRowsLoading && activeSort === null && searchQuery === ''
+      const canAppend = currentTable && !rowsCannotReorder()
         && payload.position === pageTotal + 1
         && loadedRows === pageTotal - pageOffset
         && targetOffset === pageOffset
-      const canShowNewPage = currentTable && pageSize !== null && payload.position === pageTotal + 1
+      const canShowNewPage = currentTable && !hasRowFilters() && !displayedRowsFiltered
+        && pageSize !== null && payload.position === pageTotal + 1
         && targetOffset === payload.position - 1
-      searchInput.value = ''
-      searchQuery = ''
-      activeSort = null
+      clearRowFilters()
+      setActiveSort(null)
       if (canAppend) {
         currentTable.appendPage([payload])
         loadedRows += 1
@@ -620,7 +696,7 @@ function renderDatabaseEditor(app, { requestJson, postJson, responseError, setSt
         pageTotal += 1
         loadedRows = 1
         updatePageControls()
-        currentTable = showTable({ database, columns, rows: [payload] }, relatedDatabases)
+        currentTable = showTable({ database, columns, rows: [payload] }, relatedDatabases, columnFilters)
         revealRow(payload.id)
         notice.show('Row added.')
         return

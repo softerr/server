@@ -382,6 +382,32 @@ test_mdb_database_library() (
       '.total_rows == 1 and .rows[0].id == $second' \
       <<<"${response%$'\n'*}" >/dev/null \
     || { fail_test "MDB search did not include an unchecked checkbox: ${response}"; return 1; }
+  response="$(curl -fsS -G -b "${cookie_file}" \
+    --data-urlencode "filter[${column_id}]=ENTRY" \
+    --data-urlencode "filter[${typed_ids[checkbox]}]=no" \
+    "${API_TEST_BASE_URL%/}/api/mdb/databases/${database_id}?q=second&limit=1&sort_column_id=${column_id}")"
+  jq -e --argjson second "${second_row_id}" \
+    '.total_rows == 1 and .next_offset == null and [.rows[].id] == [$second]' <<<"${response}" >/dev/null \
+    || { fail_test "MDB combined column filters were incorrect: ${response}"; return 1; }
+  response="$(curl -fsS -G -b "${cookie_file}" \
+    --data-urlencode "filter[${column_id}]=second" \
+    --data-urlencode "filter[${typed_ids[checkbox]}]=yes" \
+    "${API_TEST_BASE_URL%/}/api/mdb/databases/${database_id}")"
+  jq -e '.total_rows == 0 and .rows == []' <<<"${response}" >/dev/null \
+    || { fail_test "MDB column filters must match the same row: ${response}"; return 1; }
+  response="$(curl -fsS -G -b "${cookie_file}" --data-urlencode "filter[${typed_ids[relation]}]=FIRST NAME" \
+    "${API_TEST_BASE_URL%/}/api/mdb/databases/${database_id}/export.csv")"
+  [[ "${response}" == *'First entry'* && "${response}" != *'Second entry'* ]] \
+    || { fail_test "MDB CSV did not respect the relation filter: ${response}"; return 1; }
+  response="$(curl -fsS -G -b "${cookie_file}" --data-urlencode "filter[${typed_ids[relation]}]=FIRST NAME" \
+    --data-urlencode "column_ids=${typed_ids[checkbox]},${typed_ids[number]}" \
+    "${API_TEST_BASE_URL%/}/api/mdb/databases/${database_id}/export.csv")"
+  [[ "${response}" == $'\xEF\xBB\xBFScore,Done\r\n12.5,true\r' ]] \
+    || { fail_test "MDB CSV did not project the selected columns in table order: ${response}"; return 1; }
+  response="$(curl -sS -b "${cookie_file}" -w $'\n%{http_code}' \
+    "${API_TEST_BASE_URL%/}/api/mdb/databases/${database_id}/export.csv?column_ids=${related_name_column_id}")"
+  [[ "${response##*$'\n'}" == 400 ]] \
+    || { fail_test "MDB accepted an export column from another database: ${response}"; return 1; }
   response="$(curl -sS -b "${cookie_file}" -w $'\n%{http_code}' \
     "${API_TEST_BASE_URL%/}/api/mdb/databases/${database_id}?limit=1&offset=0")"
   [[ "${response##*$'\n'}" == 200 ]] \

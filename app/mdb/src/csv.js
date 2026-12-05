@@ -1,6 +1,6 @@
 export function createCsvController({ page, endpoint, requestJson, responseError, setStatus,
-  notice, pendingWrites, exportButton, refresh, clearSearch, getCurrentTable,
-  getRefreshGeneration, getSearchQuery, getActiveSort, getDatabases }) {
+  notice, pendingWrites, exportButton, refresh, clearRowFilters, getCurrentTable,
+  getRefreshGeneration, viewParameters, getDatabases }) {
   const importButton = page.querySelector('#mdb-import-button')
   const importFileInput = page.querySelector('#mdb-import-file')
   const importDialog = page.querySelector('#mdb-import-dialog')
@@ -10,21 +10,55 @@ export function createCsvController({ page, endpoint, requestJson, responseError
   let csvFile = null
   let importingCsv = false
 
-  exportButton.addEventListener('click', async () => {
+  const exportDialog = page.querySelector('#mdb-export-dialog')
+  const exportForm = page.querySelector('#mdb-export-form')
+  const exportColumns = page.querySelector('#mdb-export-columns')
+  const exportAll = page.querySelector('#mdb-export-all')
+  const exportSubmit = exportForm.querySelector('[type="submit"]')
+
+  function updateExportSelection() {
+    const selected = exportColumns.querySelectorAll('input:checked').length
+    exportAll.checked = selected === exportColumns.children.length
+    exportAll.indeterminate = selected > 0 && !exportAll.checked
+    exportSubmit.disabled = selected === 0
+  }
+  exportColumns.addEventListener('change', updateExportSelection)
+  exportAll.addEventListener('change', () => {
+    for (const input of exportColumns.querySelectorAll('input')) input.checked = exportAll.checked
+    updateExportSelection()
+  })
+  exportButton.addEventListener('click', () => {
     if (exportButton.disabled || !getCurrentTable()) return
+    exportColumns.replaceChildren()
+    for (const column of getCurrentTable().columns) {
+      const label = document.createElement('label')
+      label.className = 'mdb-option'
+      const input = document.createElement('input')
+      input.type = 'checkbox'
+      input.name = 'column'
+      input.value = String(column.id)
+      input.checked = true
+      label.append(input, column.name)
+      exportColumns.append(label)
+    }
+    updateExportSelection()
+    exportDialog.showModal()
+  })
+  page.querySelector('#mdb-export-cancel').addEventListener('click', () => exportDialog.close())
+  exportForm.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    const ids = new FormData(exportForm).getAll('column')
+    if (!ids.length || exportSubmit.disabled) return
     const table = getCurrentTable()
     const generation = getRefreshGeneration()
+    exportDialog.close()
     exportButton.disabled = true
     try {
       await Promise.all([...pendingWrites])
       if (!page.isConnected || generation !== getRefreshGeneration()) return
       const { database } = table
-      const params = new URLSearchParams()
-      if (getSearchQuery()) params.set('q', getSearchQuery())
-      if (getActiveSort()) {
-        params.set('sort_column_id', String(getActiveSort().columnId))
-        params.set('direction', getActiveSort().direction)
-      }
+      const params = viewParameters()
+      params.set('column_ids', ids.join(','))
       const link = document.createElement('a')
       link.href = `${endpoint}/export.csv?${params}`
       // eslint-disable-next-line no-control-regex
@@ -68,7 +102,7 @@ export function createCsvController({ page, endpoint, requestJson, responseError
       if (!page.isConnected) return
       if (importDialog.open) importDialog.close()
       csvFile = null
-      clearSearch()
+      clearRowFilters()
       const message = `${result.rows_added} row${result.rows_added === 1 ? '' : 's'} and ${result.columns_added} column${result.columns_added === 1 ? '' : 's'} added${result.related_rows_added ? `; ${result.related_rows_added} related row${result.related_rows_added === 1 ? '' : 's'} created` : ''}${result.rows_skipped ? `; ${result.rows_skipped} existing row${result.rows_skipped === 1 ? '' : 's'} skipped` : ''}.`
       if (await refresh()) notice.show(message)
       else notice.show(`CSV imported, but the table could not refresh.`, 'warning')

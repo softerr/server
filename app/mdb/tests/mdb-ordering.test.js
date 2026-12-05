@@ -17,7 +17,7 @@ class Handle {
   hasPointerCapture(id) { return this.captured === id }
   releasePointerCapture() { this.captured = null }
   dispatch(type, x, y) {
-    this.listeners.get(type)({ pointerId: 1, isPrimary: true, button: 0,
+    this.listeners.get(type)({ type, detail: 1, pointerId: 1, isPrimary: true, button: 0,
       clientX: x, clientY: y, preventDefault() {} })
   }
 }
@@ -25,6 +25,7 @@ class Handle {
 function fixture(kind, ids) {
   let hit = null
   const requests = []
+  const activations = []
   const targets = ids.map((id) => ({
     dataset: {},
     id,
@@ -62,8 +63,9 @@ function fixture(kind, ids) {
     rowsCannotReorder: () => false, getPageSize: () => null, getPageOffset: () => 0,
   })
   targets.forEach((target, index) => controller.dropTarget(target, kind, index))
-  const handles = ids.map((id, index) => controller.dragHandle(kind, { id }, index, ids))
-  return { targets, handles, requests, setHit: (target) => { hit = target },
+  const handles = ids.map((id, index) => controller.dragHandle(kind, { id }, index, ids,
+    kind === 'columns' ? () => activations.push(id) : undefined))
+  return { targets, handles, requests, activations, setHit: (target) => { hit = target },
     document: sceneDocument }
 }
 
@@ -98,11 +100,19 @@ test('MDB mouse drops reorder rows and columns repeatedly, including above adjac
         handle.dispatch('pointermove', endX, endY)
         assert.equal(target.dataset.dropSide, dropSide)
         handle.dispatch('pointerup', endX, endY)
+        if (kind === 'columns') {
+          handle.dispatch('click', endX, endY)
+          assert.deepEqual(scene.activations, [])
+        }
         await new Promise((resolve) => setImmediate(resolve))
         assert.deepEqual(scene.requests.at(-1),
           { method: 'PUT', path: `/table/${kind}/order`, ids: expected })
         if (kind === 'rows') assert.deepEqual(ids, expected)
         else {
+          handle.dispatch('pointerdown', startX, startY)
+          handle.dispatch('pointerup', startX, startY)
+          handle.dispatch('click', startX, startY)
+          assert.deepEqual(scene.activations, [movedId])
           ids.splice(0, ids.length, ...expected)
           scene = fixture(kind, ids)
           globalThis.document = scene.document

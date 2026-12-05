@@ -203,7 +203,7 @@ paths:
       tags: [MDB]
       operationId: getMdbDatabase
       summary: Open a database table
-      description: Use limit and offset for a filtered, sorted page. Omit offset, q, and sort_column_id to use the older position cursor; omit limit as well for the complete table.
+      description: Use limit and offset for a filtered, sorted page. Omit offset, q, filter, and sort_column_id to use the older position cursor; omit limit as well for the complete table.
       parameters:
         - name: limit
           in: query
@@ -224,6 +224,7 @@ paths:
           in: query
           schema: {type: string, maxLength: 200}
           description: Case-insensitive search across displayed cell values. Enables offset paging.
+        - {$ref: '#/components/parameters/MdbColumnFilters'}
         - name: sort_column_id
           in: query
           schema: {type: integer, format: int64, minimum: 1}
@@ -421,7 +422,17 @@ paths:
       operationId: exportMdbCsv
       summary: Export matching rows as CSV
       parameters:
+        - name: column_ids
+          in: query
+          style: form
+          explode: false
+          schema:
+            type: array
+            minItems: 1
+            items: {type: integer, format: int64, minimum: 1}
+          description: Comma-separated IDs of columns to include, in table order in the CSV. Omit to export all columns. Search, filters, and sorting can use any column.
         - {name: q, in: query, schema: {type: string, maxLength: 200}}
+        - {$ref: '#/components/parameters/MdbColumnFilters'}
         - {name: sort_column_id, in: query, schema: {type: integer, format: int64, minimum: 1}}
         - {name: direction, in: query, schema: {type: string, enum: [asc, desc]}}
       security:
@@ -4839,6 +4850,16 @@ components:
       scheme: bearer
       description: Short lived mobile access token from /auth/mobile/login or /auth/mobile/refresh. Accepted by Musico endpoints, GET /auth/me, GET /media/images routes, and POST /media/images for personal artwork uploads.
   parameters:
+    MdbColumnFilters:
+      name: filter
+      in: query
+      style: deepObject
+      explode: true
+      description: Match all supplied columns by case-insensitive substring of the displayed value. Use yes or no for checkbox state or image presence. For example, filter[12]=Paris filters column 12. Enables offset paging.
+      schema:
+        type: object
+        propertyNames: {pattern: '^[1-9][0-9]*$'}
+        additionalProperties: {type: string, maxLength: 200}
     MusicoVersion:
       name: If-Match
       in: header

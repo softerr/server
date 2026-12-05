@@ -1,7 +1,8 @@
-import { editIcon, deleteIcon, imageIcon, missingMediaIcon } from '@softerr/shared/icons.js'
+import { deleteIcon, imageIcon, missingMediaIcon } from '@softerr/shared/icons.js'
 import { mediaThumbnailUrl } from '@softerr/shared/media-client.js'
 import { showMissingImageWhenUnavailable } from '@softerr/shared/missing-image.js'
 import { parsePastedDate } from './date-parse.js'
+import { addColumnFilter } from './column-filters.js'
 import { enableCellNavigation } from './cell-navigation.js'
 
 const calendarIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -19,7 +20,7 @@ const sortDownIcon = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
 export function createTableController({ page, endpoint, requestJson, responseError, notice,
   pendingWrites, tableArea, title, saveCell, openImageDialog, addChoiceControl,
   dragHandle, dropTarget, openColumnDialog, openDeleteDialog, createRow, refresh,
-  getActiveSort, setActiveSort, getSearchQuery, getAllRowsLoading, setPageOffset,
+  getActiveSort, setActiveSort, hasRowFilters, rowsCannotReorder, applyColumnFilters, setPageOffset,
   resetRelationCaches }) {
   function addCellControl(td, row, column, related, editable) {
     const label = `${column.name}, row ${row.position}`
@@ -140,7 +141,7 @@ export function createTableController({ page, endpoint, requestJson, responseErr
     td.append(control)
   }
 
-  function showTable(data, related) {
+  function showTable(data, related, columnFilters) {
     const editable = data.database.permission !== 'view'
     tableArea.classList.toggle('mdb-readonly', !editable)
     title.textContent = data.database.name
@@ -291,11 +292,11 @@ export function createTableController({ page, endpoint, requestJson, responseErr
     }
     function updateRowDragHandles() {
       body.querySelectorAll('.mdb-drag-handle[data-order-kind="rows"]').forEach((handle) => {
-        handle.disabled = !editable || getAllRowsLoading() || getActiveSort() !== null || getSearchQuery() !== ''
+        handle.disabled = !editable || rowsCannotReorder()
       })
     }
     function applyView() {
-      emptyRow.hidden = getSearchQuery() === '' || data.rows.length > 0
+      emptyRow.hidden = !hasRowFilters() || data.rows.length > 0
       updateRowDragHandles()
     }
     const head = document.createElement('thead')
@@ -309,31 +310,36 @@ export function createTableController({ page, endpoint, requestJson, responseErr
       cell.className = 'mdb-column-heading'
       cell.scope = 'col'
       dropTarget(cell, 'columns', index)
-      const contents = document.createElement('div')
-      contents.className = 'mdb-column-heading-content'
-      contents.append(dragHandle('columns', column, index, columnIds))
-      const button = document.createElement('button')
+      const heading = document.createElement('div')
+      heading.className = 'mdb-column-heading-content'
+      const button = editable
+        ? dragHandle('columns', column, index, columnIds, () => openColumnDialog(column))
+        : document.createElement('button')
       button.type = 'button'
       button.className = 'mdb-column-name-button'
-      button.innerHTML = `<span></span>${editIcon}`
-      button.querySelector('span').textContent = column.name
-      button.title = column.name
-      button.setAttribute('aria-label', `Edit column ${column.name}`)
+      button.textContent = column.name
+      button.title = editable ? `${column.name} · Click to edit, drag to reorder` : column.name
+      if (editable) {
+        button.setAttribute('aria-label', `Edit column ${column.name}`)
+        button.setAttribute('aria-keyshortcuts', 'Alt+ArrowLeft Alt+ArrowRight')
+      }
       button.disabled = !editable
-      button.addEventListener('click', () => openColumnDialog(column))
-      contents.append(button)
+      heading.append(button)
       const sort = document.createElement('button')
       sort.type = 'button'
-      sort.className = 'mdb-column-sort'
+      sort.className = 'mdb-column-action mdb-column-sort'
       sort.addEventListener('click', () => {
-        setActiveSort(getActiveSort()?.columnId !== column.id ? { columnId: column.id, direction: 'asc' }
-          : getActiveSort().direction === 'asc' ? { columnId: column.id, direction: 'desc' } : null)
+        const previous = getActiveSort()
+        const next = previous?.columnId !== column.id ? { columnId: column.id, direction: 'asc' }
+          : previous.direction === 'asc' ? { columnId: column.id, direction: 'desc' } : null
+        setActiveSort(next, { pushHistory: true })
         setPageOffset(0)
         refresh()
       })
-      contents.append(sort)
       sortButtons.set(column.id, { button: sort, cell, column })
-      cell.append(contents, resizeHandle(column, index))
+      heading.append(sort)
+      addColumnFilter(heading, column, columnFilters, applyColumnFilters)
+      cell.append(heading, resizeHandle(column, index))
       headRow.append(cell)
     }
     if (data.columns.length === 0) {

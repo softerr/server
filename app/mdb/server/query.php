@@ -18,11 +18,27 @@ function mdbTableQuery(): array
         || preg_match('//u', $query) !== 1) {
         respond(400, ['error' => 'Invalid table query']);
     }
-    return [$limit, $offset, trim($query), $sortId, $direction];
+    $filters = $_GET['filter'] ?? [];
+    if (!is_array($filters)) respond(400, ['error' => 'Invalid column filters']);
+    foreach ($filters as $id => $value) {
+        if (!is_int($id) || $id < 1 || !is_string($value) || str_contains($value, "\0")
+            || preg_match('/^.{0,200}$/usD', $value) !== 1) {
+            respond(400, ['error' => 'Invalid column filter']);
+        }
+        $filters[$id] = trim($value);
+        if ($filters[$id] === '') unset($filters[$id]);
+    }
+    return [$limit, $offset, trim($query), $sortId, $direction, $filters];
+}
+
+function mdbCheckFilterColumns(array $filters, array $types): void
+{
+    $missing = array_keys(array_diff_key($filters, $types));
+    if ($missing !== []) respond(400, ['error' => 'Invalid filter column', 'column_ids' => $missing]);
 }
 
 function mdbQueryRows($db, int $databaseId, string $query, int $sortId, string $direction,
-    ?int $limit, int $offset): array
+    ?int $limit, int $offset, array $filters): array
 {
     $sort = null;
     if ($sortId > 0) {
@@ -48,7 +64,7 @@ function mdbQueryRows($db, int $databaseId, string $query, int $sortId, string $
         $join .= ' JOIN public.database_column sc ON sc.id = $3';
         $order = "{$sortValue} {$direction} NULLS LAST, r.position ASC";
     }
-    if ($query === '') {
+    if ($query === '' && $filters === []) {
         $count = @pg_query_params($db,
             'SELECT COUNT(*) FROM public.database_row WHERE database_id = $1', [$databaseId]);
         if ($count === false) respond(500, ['error' => 'Failed to count database rows']);
@@ -60,8 +76,9 @@ function mdbQueryRows($db, int $databaseId, string $query, int $sortId, string $
     } else {
         // Resolve labels on related rows once, then match the stored relation IDs.
         // The old correlated search rebuilt each label for every source row and cell.
-        $page = @pg_query_params($db,
-            "WITH related_hits AS MATERIALIZED (
+        $candidates = $query === '' ? "candidates AS (
+            SELECT id AS row_id FROM public.database_row WHERE database_id = $1 AND $2::text = ''
+        )" : "related_hits AS MATERIALIZED (
                 SELECT c.id AS column_id, target.id AS target_id
                 FROM public.database_column c
                 JOIN public.database_row target ON target.database_id = c.relation_database_id
@@ -73,7 +90,7 @@ function mdbQueryRows($db, int $databaseId, string $query, int $sortId, string $
                       THEN COALESCE(public.mdb_plain_cell_label(display.type, shown.value), '—')
                       ELSE public.mdb_row_label(target.database_id, target.id, NULL)
                   END), lower($2)) > 0
-            ), matched AS MATERIALIZED (
+            ), candidates AS (
                 SELECT cell.row_id
                 FROM public.database_cell cell
                 JOIN public.database_column c ON c.id = cell.column_id
@@ -105,11 +122,35 @@ function mdbQueryRows($db, int $databaseId, string $query, int $sortId, string $
                   AND strpos($2, ',') > 0
                   AND strpos(lower(COALESCE(public.mdb_visible_cell_label(c.type, cell.value,
                       c.relation_database_id, c.relation_display_column_id), '')), lower($2)) > 0
-            )
+            )";
+        $matched = 'candidates';
+        if ($filters !== []) {
+            $params[] = json_encode($filters, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR);
+            $candidates .= ", filter_columns AS MATERIALIZED (
+                SELECT c.id, c.type, c.relation_database_id, c.relation_display_column_id, f.term
+                FROM jsonb_each_text($6::jsonb) AS f(id, term)
+                JOIN public.database_column c ON c.database_id = $1 AND c.id = f.id::bigint
+            ), matched AS MATERIALIZED (
+                SELECT candidate.row_id FROM candidates candidate
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM filter_columns c
+                    LEFT JOIN public.database_cell cell ON cell.column_id = c.id
+                        AND cell.row_id = candidate.row_id
+                    WHERE strpos(lower(CASE WHEN c.type = 'image'
+                        THEN CASE WHEN cell.value IS NULL THEN 'no' ELSE 'yes' END
+                        ELSE COALESCE(public.mdb_visible_cell_label(c.type, cell.value,
+                            c.relation_database_id, c.relation_display_column_id), '') END),
+                        lower(c.term)) = 0
+                )
+            )";
+            $matched = 'matched';
+        }
+        $page = @pg_query_params($db,
+            "WITH {$candidates}
             SELECT page.id, page.position, totals.total
-            FROM (SELECT COUNT(*) AS total FROM matched) totals
+            FROM (SELECT COUNT(*) AS total FROM {$matched}) totals
             LEFT JOIN (
-                SELECT r.id, r.position FROM matched match
+                SELECT r.id, r.position FROM {$matched} match
                 JOIN public.database_row r ON r.id = match.row_id AND r.database_id = $1
                 {$join}
                 WHERE $3::bigint >= 0
@@ -120,7 +161,7 @@ function mdbQueryRows($db, int $databaseId, string $query, int $sortId, string $
     $ids = [];
     $positions = [];
     while (($row = pg_fetch_assoc($page)) !== false) {
-        if ($query !== '') $total = (int) $row['total'];
+        if ($query !== '' || $filters !== []) $total = (int) $row['total'];
         if ($row['id'] === null) continue;
         $id = (int) $row['id'];
         $ids[] = $id;
@@ -130,13 +171,17 @@ function mdbQueryRows($db, int $databaseId, string $query, int $sortId, string $
 }
 
 function mdbRowsWithValues($db, int $databaseId, array $ids, array $positions,
-    array $columnTypes): array
+    array $columnTypes, ?array $columnIds = null): array
 {
     if ($ids === []) return [];
-    $result = @pg_query_params($db,
-        'SELECT row_id, column_id, value FROM public.database_cell
-         WHERE database_id = $1 AND row_id = ANY($2::bigint[])',
-        [$databaseId, '{' . implode(',', $ids) . '}']);
+    $sql = 'SELECT row_id, column_id, value FROM public.database_cell
+            WHERE database_id = $1 AND row_id = ANY($2::bigint[])';
+    $params = [$databaseId, '{' . implode(',', $ids) . '}'];
+    if ($columnIds !== null) {
+        $sql .= ' AND column_id = ANY($3::bigint[])';
+        $params[] = '{' . implode(',', $columnIds) . '}';
+    }
+    $result = @pg_query_params($db, $sql, $params);
     if ($result === false) respond(500, ['error' => 'Failed to load database cells']);
     $rows = [];
     foreach ($ids as $id) $rows[$id] = ['id' => $id, 'position' => $positions[$id], 'values' => []];
@@ -151,7 +196,7 @@ function mdbRowsWithValues($db, int $databaseId, array $ids, array $positions,
 
 function handleQueryMdbDatabase(array $user, int $databaseId): never
 {
-    [$limit, $offset, $query, $sortId, $direction] = mdbTableQuery();
+    [$limit, $offset, $query, $sortId, $direction, $filters] = mdbTableQuery();
     $db = connectAppDb('mdb');
     $database = mdbOwnedDatabase($db, $user, $databaseId);
     $columnsResult = @pg_query_params($db,
@@ -165,8 +210,9 @@ function handleQueryMdbDatabase(array $user, int $databaseId): never
         $columns[] = publicMdbColumn($column);
         $types[$column['id']] = $column['type'];
     }
+    mdbCheckFilterColumns($filters, $types);
     [$ids, $positions, $total] = mdbQueryRows($db, $databaseId, $query, $sortId,
-        $direction, $limit, $offset);
+        $direction, $limit, $offset, $filters);
     respond(200, ['database' => publicMdbDatabase($database), 'columns' => $columns,
         'rows' => mdbRowsWithValues($db, $databaseId, $ids, $positions, $types),
         'total_rows' => $total, 'next_offset' => $offset + count($ids) < $total
@@ -262,7 +308,7 @@ function handleMdbChoices(array $user, int $databaseId): never
 
 function handleExportMdbCsv(array $user, int $databaseId): never
 {
-    [, , $query, $sortId, $direction] = mdbTableQuery();
+    [, , $query, $sortId, $direction, $filters] = mdbTableQuery();
     $db = connectAppDb('mdb');
     if (@pg_query($db, 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY') === false) {
         respond(500, ['error' => 'Failed to start CSV export']);
@@ -275,6 +321,18 @@ function handleExportMdbCsv(array $user, int $databaseId): never
     $columns = pg_fetch_all($columnsResult) ?: [];
     if ($columns === []) respond(400, ['error' => 'Add a column before exporting CSV']);
     $types = array_column($columns, 'type', 'id');
+    mdbCheckFilterColumns($filters, $types);
+    $columnIds = null;
+    if (isset($_GET['column_ids'])) {
+        $requested = $_GET['column_ids'];
+        if (!is_string($requested)) respond(400, ['error' => 'Invalid export columns']);
+        $selected = array_flip(explode(',', $requested));
+        if (array_diff_key($selected, $types) !== []) {
+            respond(400, ['error' => 'Invalid export columns']);
+        }
+        $columns = array_intersect_key(array_column($columns, null, 'id'), $selected);
+        if (count($columns) < count($types)) $columnIds = array_keys($columns);
+    }
     $name = preg_replace('/[<>:"\/\\|?*\x00-\x1f]/', '_', $database['name']) ?: 'database';
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="' . $name . '.csv"');
@@ -284,8 +342,8 @@ function handleExportMdbCsv(array $user, int $databaseId): never
     $offset = 0;
     do {
         [$ids, $positions, $total] = mdbQueryRows($db, $databaseId, $query, $sortId,
-            $direction, 200, $offset);
-        $rows = mdbRowsWithValues($db, $databaseId, $ids, $positions, $types);
+            $direction, 200, $offset, $filters);
+        $rows = mdbRowsWithValues($db, $databaseId, $ids, $positions, $types, $columnIds);
         $relationLabels = [];
         foreach ($columns as $column) {
             if ($column['relation_database_id'] === null

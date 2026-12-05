@@ -32,7 +32,7 @@ export function createOrderingController({ page, tableArea, endpoint, requestJso
       if (updated || await refresh({ preserveScroll: true })) {
         setStatus(status, '')
         if (focusId !== null) {
-          tableArea.querySelector(`.mdb-drag-handle[data-order-kind="${kind}"][data-order-id="${focusId}"]`)?.focus()
+          tableArea.querySelector(`[data-order-kind="${kind}"][data-order-id="${focusId}"]`)?.focus()
         }
         notice.show(`${kind === 'columns' ? 'Columns' : 'Rows'} reordered.`)
       }
@@ -123,7 +123,7 @@ export function createOrderingController({ page, tableArea, endpoint, requestJso
     scrollFrame = requestAnimationFrame(scrollWhileDragging)
   }
 
-  function dragHandle(kind, item, index, ids) {
+  function dragHandle(kind, item, index, ids, onActivate) {
     const handle = document.createElement('button')
     handle.type = 'button'
     handle.className = 'mdb-drag-handle'
@@ -147,11 +147,18 @@ export function createOrderingController({ page, tableArea, endpoint, requestJso
         = [nextIds[currentIndex + step], nextIds[currentIndex]]
       saveOrder(kind, ids, nextIds, item.id)
     })
+    let suppressClick = false
+    if (onActivate) {
+      handle.addEventListener('click', (event) => {
+        if (!suppressClick || event.detail === 0) onActivate()
+      })
+    }
     const cancelDrag = bindPointerDrag(handle, {
       canStart: () => !handle.disabled && !pointerDrag && !reordering
         && (kind !== 'rows' || !rowsCannotReorder()),
       preventDefaultOnDown: true,
       onDown(drag) {
+        suppressClick = false
         Object.assign(drag, { kind, id: item.id, ids, handle, cancel: cancelDrag })
         pointerDrag = drag
         handle.focus({ preventScroll: true })
@@ -161,9 +168,10 @@ export function createOrderingController({ page, tableArea, endpoint, requestJso
         updatePointerTarget()
         if (scrollFrame === null) scrollFrame = requestAnimationFrame(scrollWhileDragging)
       },
-      onFinish(drag, shouldDrop) {
+      onFinish(drag, shouldDrop, event) {
+        suppressClick = drag.started || event.type !== 'pointerup'
         if (shouldDrop) updatePointerTarget()
-        const target = shouldDrop && markedTarget
+        const target = shouldDrop ? markedTarget : null
         const targetIndex = target && Number(target.dataset.reorderIndex)
         const after = target?.dataset.dropSide === 'after'
         stopPointer(drag)

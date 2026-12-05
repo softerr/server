@@ -33,7 +33,7 @@ if (is_string($path) && preg_match('#^/databases/([1-9][0-9]*)$#D', $path, $matc
     $id = filter_var($match[1], FILTER_VALIDATE_INT);
     if ($id === false) respond(404, ['error' => 'Not found']);
     if ($method === 'GET') {
-        if (isset($_GET['offset']) || isset($_GET['q']) || isset($_GET['sort_column_id'])) {
+        if (isset($_GET['offset']) || isset($_GET['q']) || isset($_GET['sort_column_id']) || isset($_GET['filter'])) {
             handleQueryMdbDatabase($authUser, $id);
         }
         handleGetMdbDatabase($authUser, $id);
