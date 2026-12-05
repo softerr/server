@@ -78,7 +78,8 @@ for app in "${WEB_APPS[@]}"; do
   cp -a -- "${module_source}/entrypoint.php" "${api_release}/${app}.php"
   rm -f -- "${api_release}/apps/${app}/schema.sql" "${api_release}/apps/${app}/media.sql" \
     "${api_release}/apps/${app}/nginx.conf" \
-    "${api_release}/apps/${app}/entrypoint.php"
+    "${api_release}/apps/${app}/entrypoint.php" \
+    "${api_release}/apps/${app}/setup_native_inference.sh"
   rm -rf -- "${api_release}/apps/${app}/systemd"
 done
 
@@ -130,6 +131,11 @@ if (( ${#missing_php_modules[@]} > 0 )); then
   export DEBIAN_FRONTEND=noninteractive
   apt-get update
   apt-get install -y "${missing_php_modules[@]}"
+fi
+
+if web_app_exists musico; then
+  wait_for_apt_locks
+  bash "${REPO_ROOT}/app/musico/server/setup_native_inference.sh"
 fi
 
 echo "Deploying API from: ${SOURCE_DIR}"

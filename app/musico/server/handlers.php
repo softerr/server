@@ -8,4 +8,5 @@ require_once __DIR__ . '/idempotency.php';
 require_once __DIR__ . '/track_mutations.php';
 require_once __DIR__ . '/analysis.php';
 require_once __DIR__ . '/statistics.php';
+require_once __DIR__ . '/vocal_inference.php';
 require_once __DIR__ . '/playlists.php';

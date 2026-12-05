@@ -1,0 +1,2551 @@
+
+00:42:00.478035283 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:00.755994321 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:01.031079360 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:01.305585081 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:01.583467771 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:01.857631377 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:02.132211620 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:02.405512958 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:02.692466788 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:02.969443309 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:03.242796300 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:03.516151729 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:03.789858878 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:04.062835462 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:04.336401017 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:04.621018591 GPU_PID=167607
+0
+00:42:04.902726967 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:05.175079128 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:05.452707523 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:05.726578274 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:06.008596630 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:06.295591765 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:06.585814610 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:06.868036155 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:07.141392007 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:07.414013658 GPU_PID=167607
+0
+00:42:07.686134976 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:07.959750835 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:08.235344278 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:08.508931315 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:08.787342548 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:09.067050818 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:09.349544022 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:09.632990100 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:09.908400902 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:10.186596121 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:10.460294285 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:10.734772157 GPU_PID=167607
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:11.016941850 GPU_PID=167607
+0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:11.298119348 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:11.572932849 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:11.847486008 GPU_PID=167607
+0[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:12.123145050 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:12.396895125 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:12.671790675 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:12.946721988 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:13.221206948 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:13.495552159 GPU_PID=167607
+dma_fence_default_wait[<0>] dma_fence_default_wait+0xe6/0x210
+[<0>] dma_fence_wait_timeout+0x116/0x140
+[<0>] amdgpu_cs_wait_ioctl+0xae/0x180 [amdgpu]
+[<0>] drm_ioctl_kernel+0xbc/0x120
+[<0>] drm_ioctl+0x2d0/0x550
+[<0>] amdgpu_drm_ioctl+0x4e/0x90 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0xa71/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:13.768376032 GPU_PID=167607
+pipe_write[<0>] pipe_write+0x29e/0x690
+[<0>] __kernel_write_iter+0x132/0x2b0
+[<0>] __kernel_write+0x8a/0xc0
+[<0>] dump_emit+0xa4/0xd0
+[<0>] elf_core_dump+0x324/0x560
+[<0>] do_coredump+0x5b1/0xb30
+[<0>] get_signal+0x853/0x9b0
+[<0>] arch_do_signal_or_restart+0x42/0x210
+[<0>] syscall_exit_to_user_mode+0x15f/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:14.050903748 GPU_PID=167607
+0
+00:42:14.335718554 GPU_PID=167607
+pipe_write
+00:42:14.621334988 GPU_PID=167607
+do_coredump[<0>] do_coredump+0x988/0xb30
+[<0>] get_signal+0x853/0x9b0
+[<0>] arch_do_signal_or_restart+0x42/0x210
+[<0>] syscall_exit_to_user_mode+0x15f/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:14.901035186 GPU_PID=167607
+do_coredump[<0>] do_coredump+0x988/0xb30
+[<0>] get_signal+0x853/0x9b0
+[<0>] arch_do_signal_or_restart+0x42/0x210
+[<0>] syscall_exit_to_user_mode+0x15f/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:15.189999596 GPU_PID=167607
+do_coredump[<0>] do_coredump+0x988/0xb30
+[<0>] get_signal+0x853/0x9b0
+[<0>] arch_do_signal_or_restart+0x42/0x210
+[<0>] syscall_exit_to_user_mode+0x15f/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:15.472866783 GPU_PID=167607
+do_coredump[<0>] do_coredump+0x988/0xb30
+[<0>] get_signal+0x853/0x9b0
+[<0>] arch_do_signal_or_restart+0x42/0x210
+[<0>] syscall_exit_to_user_mode+0x15f/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:15.746332143 GPU_PID=167607
+do_coredump[<0>] do_coredump+0x988/0xb30
+[<0>] get_signal+0x853/0x9b0
+[<0>] arch_do_signal_or_restart+0x42/0x210
+[<0>] syscall_exit_to_user_mode+0x15f/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:16.018881711 GPU_PID=167607
+do_coredump[<0>] do_coredump+0x988/0xb30
+[<0>] get_signal+0x853/0x9b0
+[<0>] arch_do_signal_or_restart+0x42/0x210
+[<0>] syscall_exit_to_user_mode+0x15f/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:16.292040433 GPU_PID=169087
+0
+00:42:16.581306700 GPU_PID=169087
+0
+00:42:16.882429009 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:17.169118398 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:17.465575571 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:17.754912931 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:18.040363301 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:18.320808017 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:18.608038767 GPU_PID=169087
+0[<0>] irqentry_exit_to_user_mode+0x11e/0x1e0
+[<0>] irqentry_exit+0x43/0x50
+[<0>] sysvec_apic_timer_interrupt+0x4b/0xd0
+[<0>] asm_sysvec_apic_timer_interrupt+0x1b/0x20
+
+00:42:18.884354625 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:19.157940184 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:19.432835408 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:19.705661897 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:19.981988334 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:20.261976099 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:20.543409694 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:20.827329996 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:21.117200039 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:21.407034254 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:21.695228676 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:21.976818493 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:22.257846705 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:22.544448034 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:22.848358441 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:23.139792406 GPU_PID=169087
+0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:23.427263218 GPU_PID=169087
+0
+00:42:23.715385425 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:24.005705589 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:24.291037407 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:24.575593813 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:24.864056234 GPU_PID=169087
+0[<0>] syscall_exit_to_user_mode+0x129/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:25.145389913 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:25.426478702 GPU_PID=169087
+0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:25.712110248 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:25.999028094 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:26.280893355 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:26.565014026 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:26.849417986 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:27.136622063 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:27.432274987 GPU_PID=169087
+0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:27.719338739 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:27.998227123 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:28.276899064 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:28.556398828 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:28.844442132 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:29.141922099 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:29.428282217 GPU_PID=169087
+do_poll.constprop.0[<0>] syscall_exit_to_user_mode+0x129/0x1e0
+[<0>] do_syscall_64+0x95/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:29.726232678 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:30.023361514 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:30.309983059 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:30.590744687 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:30.869984311 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:31.150084438 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:31.432925711 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:31.714922098 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:31.998407424 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:32.280719337 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:32.559996757 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:32.861244583 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:33.158656119 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:33.445466144 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:33.726244322 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:34.016063468 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:34.301773180 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:34.587476259 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:34.868991174 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:35.150823841 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:35.428922615 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:35.708094307 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:35.991300940 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:36.271290742 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:36.551233199 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:36.831039087 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:37.110922828 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:37.391283500 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:37.678580306 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:37.962586683 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:38.245008924 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:38.528614162 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:38.808600900 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:39.082869581 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:39.362207473 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:39.640784684 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:39.917030975 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:40.194145429 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:40.475347081 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:40.758981594 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:41.041677661 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:41.326846445 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:41.625905475 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:41.913597285 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:42.191550726 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:42.470890978 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:42.749079299 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:43.026288118 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:43.308258242 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:43.594144295 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:43.876236475 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:44.160198475 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:44.441133172 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:44.722946263 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:44.996087792 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:45.275020875 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:45.553418817 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:45.837422970 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:46.123090871 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:46.406045981 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:46.687825663 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:46.968144055 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:47.249470099 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:47.536575801 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:47.816632675 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:48.094313266 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:48.371767604 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:48.650969756 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:48.929724701 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:49.212748598 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:49.508996730 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:49.797104201 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:50.077246473 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:50.359774938 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:50.639566104 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:50.921060127 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:51.201947889 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:51.481003603 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:51.762037269 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:52.047626509 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:52.335925437 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:52.617154356 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:52.899199551 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:53.174298871 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:53.453160832 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:53.733388372 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:54.014035912 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:54.291679042 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:54.570946629 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:54.850063274 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:55.138295273 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:55.422701175 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:55.703170159 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:55.984701579 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:56.270294428 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:56.553464423 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:56.842116180 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:57.125016149 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:57.406286190 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:57.687163985 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:57.975137154 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:58.262390998 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:58.547896801 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:58.835143038 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:59.137683814 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:59.439756060 GPU_PID=169087
+0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:42:59.736910571 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:00.044318307 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:00.331855956 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:00.619641083 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:00.913316719 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:01.231600207 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:01.537254004 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:01.831930952 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:02.154924272 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:02.452267284 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:02.737476951 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:03.018306816 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:03.299252324 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:03.580891429 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:03.865047877 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:04.185282297 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:04.470204398 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:04.767865790 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:05.054026009 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:05.345798931 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:05.641668252 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:05.929648344 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:06.213714530 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:06.495007287 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:06.789933791 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:07.077761929 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:07.363764390 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:07.651531857 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:07.943457305 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:08.247122356 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:08.547008830 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:08.839855304 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:09.127392011 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:09.411702225 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:09.693341879 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:09.984252398 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:10.280075384 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:10.584114038 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:10.872727363 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:11.162490681 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:11.456392540 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:11.765416970 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:12.080716214 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:12.382559580 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:12.681360930 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:12.989559441 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:13.296469822 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:13.597311809 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:13.911804879 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:14.235207538 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:14.545063057 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:14.855382416 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:15.169141055 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:15.480176142 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:15.786136430 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:16.088476768 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:16.385456864 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:16.690687257 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:16.992645589 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:17.284781464 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:17.588546924 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:17.908617358 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:18.209696097 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:18.511604279 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:18.798936084 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:19.088079580 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:19.382700034 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:19.689414819 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:19.992838077 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:20.306807865 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:20.620159984 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:20.925366415 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:21.244632095 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:21.560626727 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:21.882659951 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:22.184560752 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:22.487716280 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:22.781371033 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:23.076146329 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:23.360902680 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:23.673688618 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:23.983782769 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:24.281916936 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:24.569535653 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:24.863247465 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:25.161805242 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:25.445712314 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:25.744312608 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:26.040322338 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:26.330092778 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:26.627143374 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:26.942714546 GPU_PID=169087
+0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:27.254403064 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:27.548136749 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:27.854513203 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:28.164191864 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:28.451433426 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:28.751113187 GPU_PID=169087
+0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:29.056406346 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:29.350840267 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:29.642433139 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:29.927355151 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:30.211464123 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:30.493397713 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:30.775841236 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:31.058179141 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:31.341132872 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:31.622330012 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:31.907843669 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+
+00:43:32.195420781 GPU_PID=169087
+do_poll.constprop.0[<0>] do_poll.constprop.0+0x315/0x3c0
+[<0>] do_sys_poll+0x1ef/0x290
+[<0>] __x64_sys_poll+0xc7/0x150
+[<0>] x64_sys_call+0x2032/0x2480
+[<0>] do_syscall_64+0x89/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80

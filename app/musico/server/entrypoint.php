@@ -37,6 +37,21 @@ if ($path === '/changes') {
     }
     respond(405, ['error' => 'Method not allowed']);
 }
+if ($path === '/vocal-infer/status') {
+    if ($method !== 'GET') respond(405, ['error' => 'Method not allowed']);
+    $root = musicoVocalInferenceRoot();
+    respond(200, ['fast' => musicoVocalInferenceAvailable($root, 'fast'),
+        'cancellable' => true, 'mixer' => true, 'gpuInstalled' => musicoVocalGpuInstalled($root), 'studio' => musicoVocalInferenceAvailable($root, 'studio'),
+        'quality' => musicoVocalInferenceAvailable($root, 'quality')]);
+}
+if ($path === '/vocal-infer/cancel') {
+    if ($method === 'POST') handleCancelMusicoVocalInference($authUser);
+    respond(405, ['error' => 'Method not allowed']);
+}
+if (is_string($path) && preg_match('#^/vocal-infer/(fast|quality|quality-audio|studio-audio)$#D', $path, $match)) {
+    if ($method === 'POST') handleMusicoVocalInference($authUser, $match[1]);
+    respond(405, ['error' => 'Method not allowed']);
+}
 if ($path === '/tracks') {
     if ($method === 'GET') handleListMusicoTracks($authUser);
     if ($method === 'POST') handleUploadMusicoTrack($authUser);

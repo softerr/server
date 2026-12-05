@@ -30,7 +30,10 @@ for app in "${WEB_APPS[@]}"; do
   [[ "${SELECTED_APPS[*]}" == "${app}" ]]
 done
 
-web_routes="$(render_web_app_routes)"
+web_routes="$(render_web_app_routes "${REPO_ROOT}")"
+[[ "${web_routes}" == *'add_header Strict-Transport-Security "max-age=31536000" always;'* ]]
+[[ "${web_routes}" == *'add_header Cross-Origin-Opener-Policy "same-origin" always;'* ]]
+[[ "${web_routes}" == *'add_header Cross-Origin-Embedder-Policy "credentialless" always;'* ]]
 api_routes="$(render_app_api_routes "${REPO_ROOT}")"
 for app in "${WEB_APPS[@]}"; do
   [[ "${APP_ROUTES[$app]}" == / ]] || [[ "${web_routes}" == *"location ${APP_ROUTES[$app]} {"* ]]

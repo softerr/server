@@ -80,23 +80,103 @@
 .musico-details-fields dd { margin: 0; overflow-wrap: anywhere; }
 .musico-details-actions { display: flex; flex: none; align-items: flex-start; gap: 4px; margin-left: auto; }
 .musico-details-actions .musico-icon-action { text-decoration: none; }
-.musico-details-tools { margin-top: 24px; }
-.musico-details-tools .auth-button { width: auto; }
+/* Playback controls and separation settings share one panel. Analysis owns its plots. */
+.musico-control-panel {
+  min-width: 0;
+  margin-block: 16px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.musico-control-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.musico-control-heading h2 { margin: 0; color: var(--text-h); font-size: 20px; line-height: 1.25; }
+.musico-beta-tag {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 12px;
+  font-weight: 600;
+}
+.musico-control-heading .auth-button { min-width: 0; min-height: 40px; padding: 8px 14px; letter-spacing: normal; text-transform: none; }
+.musico-stem-levels { margin-top: 16px; }
+.musico-stem-row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) 4rem auto auto;
+  grid-template-areas: "label slider level mute solo";
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  border-top: 1px solid var(--border);
+}
+.musico-stem-row:has([data-mute][hidden]) { grid-template-columns: 8rem minmax(0, 1fr) 4rem; grid-template-areas: "label slider level"; }
+.musico-stem-row label { grid-area: label; font-size: 14px; font-weight: 600; }
+.musico-stem-row input { grid-area: slider; width: 100%; min-width: 0; height: 28px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.musico-stem-row output { grid-area: level; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.musico-stem-row [data-mute] { grid-area: mute; }
+.musico-stem-row [data-solo] { grid-area: solo; }
+.musico-stem-row button {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 1px solid var(--button-outline);
+  border-radius: 4px;
+  color: var(--text-h);
+  background: var(--field);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.musico-stem-row button[aria-pressed="true"] { border-color: var(--accent); color: var(--black); background: var(--accent); }
+.musico-control-panel :is(summary, select, input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.musico-control-hint, .musico-vocal-duration { margin: 10px 0 0; font-size: 13px; line-height: 1.45; }
+.musico-control-hint, .musico-separation-settings summary span, .musico-analysis-fields dt, .musico-wave-plots figcaption { color: color-mix(in srgb, var(--text) 70%, var(--panel)); }
+.musico-vocal-duration { font-variant-numeric: tabular-nums; }
+.musico-separation-settings { margin-top: 16px; border-top: 1px solid var(--border); }
+.musico-separation-settings summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding-top: 14px; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.musico-separation-settings summary::-webkit-details-marker { display: none; }
+.musico-separation-settings summary::before { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.musico-separation-settings[open] summary::before { transform: rotate(135deg); }
+.musico-separation-settings summary span { font-size: 12px; font-weight: 400; }
+.musico-settings-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.6fr) repeat(2, minmax(0, 0.9fr)); gap: 10px; margin-top: 14px; }
+.musico-vocal-model { display: grid; align-content: start; gap: 4px; min-width: 0; font-size: 13px; }
+.musico-vocal-model select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px; padding: 6px 8px; border: 1px solid var(--button-outline); border-radius: 4px; color: var(--text-h); background: var(--field); font: inherit; cursor: pointer; }
+.musico-vocal-model select:disabled { opacity: .55; cursor: default; }
+.musico-control-notice .page-notice { position: static; width: 100%; margin-top: 14px; transform: none; align-items: baseline; gap: 8px; }
+.musico-analysis-fields { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 8px 16px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; }
+.musico-analysis-fields dd { margin: 0; overflow-wrap: anywhere; }
+.musico-wave-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.musico-wave-plots figure { margin: 16px 0 0; min-width: 0; }
+.musico-wave-plots figure:has(canvas[hidden]) { display: none; }
+.musico-wave-plots figcaption { font-size: 13px; }
 .musico-details-page canvas { display: block; width: 100%; max-height: 120px; margin-top: 16px; border: 1px solid var(--border); background: var(--field); }
-.musico-details-page [data-spectrogram] { height: clamp(220px, 35vw, 360px); max-height: none; box-sizing: border-box; }
+.musico-spectrogram-layout { display: grid; grid-template-columns: 40px 58px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 8px; height: clamp(220px, 35vw, 360px); margin-top: 16px; }
+.musico-wave-plots figure canvas { box-sizing: border-box; height: 80px; margin-top: 4px; }
 .musico-details-page canvas[hidden] { display: none; }
-.musico-frequency-controls { display: flex; align-items: center; gap: 16px; margin-top: 8px; color: var(--text-grey); font-size: 13px; }
-.musico-frequency-controls[hidden] { display: none; }
-.musico-frequency-controls label { white-space: nowrap; }
-.musico-frequency-controls input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.musico-spectrogram-layout canvas { width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; box-sizing: border-box; cursor: crosshair; }
+.musico-spectrogram-layout canvas.musico-spectrogram-pannable { cursor: grab; }
+.musico-spectrogram-layout canvas.musico-spectrogram-dragging { cursor: grabbing; }
+.musico-spectrogram-layout [data-max-frequency] { justify-self: center; width: 28px; height: 100%; min-height: 0; margin: 0; writing-mode: vertical-lr; direction: rtl; accent-color: var(--accent); }
+.musico-frequency-axis { position: relative; min-width: 0; color: var(--text-grey); }
+.musico-frequency-mark { position: absolute; right: 0; display: flex; align-items: center; gap: 4px; transform: translateY(-50%); white-space: nowrap; font-size: 11px; font-variant-numeric: tabular-nums; }
+.musico-frequency-mark::after { content: ''; width: 7px; border-top: 1px solid var(--text-grey); }
+.musico-spectrogram-time-controls { display: grid; gap: 10px; margin-top: 16px; }
+.musico-spectrogram-time-control { display: grid; grid-template-columns: 84px minmax(0, 1fr) max-content; align-items: center; gap: 10px; color: var(--text-grey); font-size: 13px; }
+.musico-spectrogram-time-control input { width: 100%; min-width: 0; margin: 0; accent-color: var(--accent); }
+.musico-spectrogram-time-control output { min-width: 5.5ch; text-align: right; font-variant-numeric: tabular-nums; }
+.musico-separation-elapsed { flex: none; color: var(--text-grey); white-space: nowrap; }
 @media (max-width: 520px) {
-  .musico-details-heading { gap: 10px; }
+  .musico-details-heading { flex-wrap: wrap; gap: 10px; }
   .musico-details-heading img { width: 72px; height: 72px; }
   .musico-details-heading strong { font-size: 18px; }
-  .musico-details-actions { gap: 0; }
+  .musico-details-actions { width: 100%; justify-content: flex-end; gap: 0; }
   .musico-details-actions .musico-icon-action { width: 32px; height: 32px; }
   .musico-details-actions .musico-icon-action svg { width: 21px; height: 21px; }
-  .musico-frequency-controls { align-items: stretch; flex-direction: column; gap: 4px; }
+  .musico-spectrogram-layout { grid-template-columns: 38px 52px minmax(0, 1fr); gap: 4px; }
+  .musico-spectrogram-time-control { grid-template-columns: 68px minmax(0, 1fr) max-content; gap: 6px; font-size: 12px; }
   .musico-details-fields { grid-template-columns: 1fr; gap: 3px; padding: 16px; }
   .musico-details-fields dd + dt { margin-top: 9px; }
 }
@@ -106,14 +186,15 @@
 body:has(.musico-player-bar:not([hidden])) .musico-page { padding-bottom: 150px; }
 .musico-player-bar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 12px 24px 14px; border-top: 1px solid var(--border); background: var(--panel); }
 .musico-player-bar[hidden] { display: none; }
-.musico-player-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px 24px; width: min(100%, 1100px); margin: 0 auto; }
+.musico-player-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px 24px; width: min(100%, 1100px); margin: 0 auto; }
 .musico-player-track { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .musico-player-art { display: grid; flex: none; width: 48px; height: 48px; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 5px; background: var(--field); color: var(--text-grey); }
 .musico-player-art img { width: 100%; height: 100%; object-fit: cover; }
 .musico-player-art svg { width: 23px; height: 23px; }
 .musico-player-name { display: grid; gap: 2px; min-width: 0; text-align: left; }
-.musico-player-name strong, .musico-player-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.musico-player-name strong { color: var(--text-h); font-size: 14px; }
+.musico-player-name a, .musico-player-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.musico-player-name a { color: var(--text-h); font-size: 14px; font-weight: 700; text-decoration: none; }
+.musico-player-name a:hover, .musico-player-name a:focus-visible { color: var(--accent); text-decoration: underline; }
 .musico-player-name span { color: var(--text-grey); font-size: 12px; }
 .musico-player-controls, .musico-player-progress, .musico-player-options { display: flex; align-items: center; }
 .musico-player-controls { justify-content: center; gap: 6px; }
@@ -121,11 +202,15 @@ body:has(.musico-player-bar:not([hidden])) .musico-page { padding-bottom: 150px;
 .musico-player-controls .musico-player-toggle { width: 42px; height: 42px; border-color: var(--border); background: var(--field); }
 .musico-player-controls button svg { width: 22px; height: 22px; }
 .musico-player-controls button:hover, .musico-mode-button:hover { border-color: var(--accent); color: var(--accent); }
-.musico-player-controls button:focus-visible, .musico-mode-button:focus-visible, .musico-timer-label input:focus-visible, .musico-player-progress input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.musico-player-controls button:focus-visible, .musico-mode-button:focus-visible, .musico-timer-label input:focus-visible, .musico-effect-label input:focus-visible, .musico-player-progress input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .musico-player-options { justify-content: flex-end; gap: 12px; }
 .musico-mode-button { display: grid; justify-items: center; gap: 1px; min-width: 62px; padding: 3px 5px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--text-h); cursor: pointer; }
 .musico-mode-button svg { display: block; width: 23px; height: 23px; }
 .musico-mode-button [data-mode-name] { color: var(--text-grey); font-size: 10px; font-weight: 700; }
+.musico-effect-label { display: flex; align-items: center; gap: 5px; color: var(--text-grey); font-size: 12px; white-space: nowrap; }
+.musico-effect-label input { width: 82px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.musico-effect-label input:disabled { cursor: default; }
+.musico-effect-label output { min-width: 35px; color: var(--text-h); font-variant-numeric: tabular-nums; text-align: right; }
 .musico-timer-label { display: flex; align-items: center; gap: 5px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: var(--field); color: var(--text-grey); font-size: 12px; white-space: nowrap; }
 .musico-timer-label svg { width: 16px; height: 16px; }
 .musico-timer-label input { width: 38px; padding: 1px 0; border: 0; background: transparent; color: var(--text-h); font: inherit; text-align: center; }
@@ -177,15 +262,50 @@ body:has(.musico-player-bar:not([hidden])) .musico-page { padding-bottom: 150px;
   .musico-row-actions { justify-content: flex-end; }
   .musico-upload { align-self: flex-start; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .musico-player-inner { grid-template-columns: minmax(0, 1fr) auto; }
-  .musico-player-controls { grid-column: 1 / -1; grid-row: 2; }
+  .musico-player-controls { grid-column: 2; grid-row: 1; }
+  .musico-player-options { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
   .musico-player-progress { grid-row: 3; }
 }
-@media (max-width: 520px) {
-  body:has(.musico-player-bar:not([hidden])) .musico-page { padding-bottom: 205px; }
+@media (max-width: 700px) {
+  body:has(.musico-player-bar:not([hidden])) .musico-page { padding-bottom: 235px; }
   .musico-player-bar { padding-inline: 16px; }
-  .musico-player-options { gap: 3px; }
+  .musico-player-track { grid-column: 1 / -1; }
+  .musico-player-controls { grid-column: 1 / -1; grid-row: 2; }
+  .musico-player-options { grid-row: 3; gap: 6px; }
+  .musico-player-progress { grid-row: 4; }
+}
+@media (max-width: 580px) {
+  body:has(.musico-player-bar:not([hidden])) .musico-page { padding-bottom: 265px; }
+  .musico-player-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .musico-mode-button { grid-column: 1; grid-row: 1; justify-self: center; }
+  .musico-timer-label { grid-column: 2; grid-row: 1; justify-self: center; }
+  .musico-bass-option { grid-column: 1; grid-row: 2; }
+  .musico-vocals-option { grid-column: 2; grid-row: 2; }
+  .musico-effect-label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px; min-width: 0; }
+  .musico-effect-label input { width: 100%; min-width: 0; }
+}
+@media (max-width: 520px) {
   .musico-timer-label { padding-inline: 4px; }
   .musico-timer-label > span:first-of-type { display: none; }
+}
+
+@media (max-width: 700px) {
+  .musico-settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .musico-stem-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "label level level" "slider mute solo";
+    row-gap: 2px;
+  }
+  .musico-stem-row:has([data-mute][hidden]) { grid-template-columns: 1fr auto; grid-template-areas: "label level" "slider slider"; }
+  .musico-separation-settings summary { grid-template-columns: auto 1fr; }
+  .musico-separation-settings summary span { grid-column: 2; }
+  .musico-analysis-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .musico-wave-plots { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 420px) {
+  .musico-settings-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,0 +1,25 @@
+[167607:167607:1126/003959.332037:ERROR:media/gpu/vaapi/vaapi_wrapper.cc:1815] Installed VAAPI version is too old. min supported version: 1.17 installed version: 1.14
+[167566:167566:1126/003959.769721:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004000.698619:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004001.051183:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004001.752098:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004013.222131:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+Hash Manager Error : 1
+[167566:167566:1126/004043.466197:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004113.743358:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004143.997485:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 1000000 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 1000000 to 16 to fit dynamic offset allocation limit.
+dmesg: read kernel buffer failed: Operation not permitted
+*****************************************************************************
+* WARNING: RADV_DEBUG=hang is costly and should only be used for debugging! *
+*****************************************************************************
+Enabled debug options: syncshaders, hang, 
+radv: GPU hang detected...
+radv: GPU hang report will be saved to '/home/martynas/radv_dumps_167607_2026.11.26_00.42.13'!
+[167566:167566:1126/004216.084642:ERROR:content/browser/gpu/gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=139
+[169087:169087:1126/004216.314524:ERROR:media/gpu/vaapi/vaapi_wrapper.cc:1815] Installed VAAPI version is too old. min supported version: 1.17 installed version: 1.14
+[167566:167566:1126/004216.320133:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004246.623262:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004316.842084:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error
+[167566:167566:1126/004347.048970:ERROR:components/sharing_message/sharing_service.cc:281] Device registration failed with fatal error

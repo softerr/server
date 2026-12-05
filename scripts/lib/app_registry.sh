@@ -93,11 +93,12 @@ web_app_exists() {
 }
 
 render_web_app_routes() {
-  local app route target
+  local root="${1:-}" app route target headers
   for app in "${WEB_APPS[@]}"; do
     route="${APP_ROUTES[$app]}"
     [[ "${route}" == / ]] && continue
     target="${APP_TARGETS[$app]}"
+    headers="${root}/${APP_SOURCES[$app]}/server/web-nginx.conf"
     cat <<EOF
 location = ${route%/} {
     rewrite ^ ${route}index.html last;
@@ -106,9 +107,11 @@ location = ${route%/} {
 location ${route} {
     alias ${target}/;
     try_files \$uri \$uri/ ${route}index.html;
-}
-
 EOF
+    if [[ -n "${root}" && -f "${headers}" ]]; then
+      sed 's/^/    /' "${headers}"
+    fi
+    printf '}\n\n'
   done
 }
 

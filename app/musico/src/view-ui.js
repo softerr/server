@@ -84,5 +84,5 @@ export async function ready(requestJson, responseError) {
   await loadJson(requestJson, 'PUT', '/api/musico/me', undefined, responseError)
 }
 
-export function stopMusicPlayer() { player?.stop() }
+export function stopMusicPlayer() { player?.stop(); player?.clearVocalStems() }
 export function updateMusicTrack(track) { player?.updateTrack(track) }

@@ -140,7 +140,7 @@ if [[ "$(grep -Fxc '__WEB_APP_ROUTES__' "${ROUTES_TEMPLATE}")" != 1 \
   echo "Nginx routes template must contain one marker for each app route section." >&2
   exit 1
 fi
-render_web_app_routes > "${nginx_stage}/web-routes.conf"
+render_web_app_routes "${REPO_ROOT}" > "${nginx_stage}/web-routes.conf"
 render_app_api_routes "${REPO_ROOT}" > "${nginx_stage}/app-api-routes.conf"
 while IFS= read -r line; do
   case "${line}" in
