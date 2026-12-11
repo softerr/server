@@ -16,7 +16,18 @@ function validMediaImage(string $bytes): array
     }
     $info = @getimagesizefromstring($bytes);
     $mime = $info['mime'] ?? null;
-    if (in_array($mime, ['image/png', 'image/jpeg', 'image/webp', 'image/gif'], true)
+    // PHP 8.1 recognizes AVIF but reports its dimensions as zero.
+    if ($mime === 'image/avif' && $info[0] === 0 && $info[1] === 0) {
+        $image = new Imagick();
+        $image->setFormat('AVIF');
+        try {
+            $image->pingImageBlob($bytes);
+            [$info[0], $info[1]] = [$image->getImageWidth(), $image->getImageHeight()];
+        } catch (ImagickException $error) {
+            respond(400, ['error' => 'Could not read AVIF dimensions']);
+        }
+    }
+    if (in_array($mime, ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif'], true)
         && ($info[0] ?? 0) >= 1 && ($info[0] ?? 0) <= 4096
         && ($info[1] ?? 0) >= 1 && ($info[1] ?? 0) <= 4096) {
         return [$mime, $info[0], $info[1]];
@@ -25,7 +36,7 @@ function validMediaImage(string $bytes): array
         || preg_match('/<[A-Za-z_][A-Za-z0-9_.-]*:svg(?:\s|>)/', $bytes)) {
         return validMediaSvg($bytes);
     }
-    respond(400, ['error' => 'Choose a PNG, JPEG, WebP, GIF, or SVG image up to 4096 pixels per side']);
+    respond(400, ['error' => 'Choose a PNG, JPEG, WebP, AVIF, GIF, or SVG image up to 4096 pixels per side']);
 }
 
 function validMediaSvg(string $bytes): array
@@ -57,7 +68,7 @@ function validMediaSvg(string $bytes): array
             if (str_starts_with(strtolower($attribute->localName), 'on')
                 || ($attribute->localName === 'href'
                     && !str_starts_with($attribute->value, '#')
-                    && !preg_match('~^data:image/(?:png|jpeg|webp|gif);base64,~i', $attribute->value))) {
+                    && !preg_match('~^data:image/(?:png|jpeg|webp|avif|gif);base64,~i', $attribute->value))) {
                 respond(400, ['error' => 'SVG image contains unsupported content']);
             }
         }
@@ -228,14 +239,33 @@ function mediaThumbnail(string $bytes, string $mime, int $width, int $height): a
         && strlen($bytes) <= 32768)) {
         return [$mime, $bytes];
     }
+    $scale = min(1, MEDIA_THUMBNAIL_MAX_SIDE / max($width, $height));
+    $targetWidth = max(1, (int) round($width * $scale));
+    $targetHeight = max(1, (int) round($height * $scale));
+    if ($mime === 'image/avif') {
+        $image = new Imagick();
+        $image->setFormat('AVIF');
+        try {
+            $image->readImageBlob($bytes);
+            $image->setIteratorIndex(0);
+        } catch (ImagickException $error) {
+            respond(400, ['error' => 'Could not decode AVIF image']);
+        }
+        try {
+            $image->thumbnailImage($targetWidth, $targetHeight);
+            $image->setFormat('WEBP');
+            $image->setImageFormat('WEBP');
+            $image->setImageCompressionQuality(75);
+            return ['image/webp', $image->getImageBlob()];
+        } catch (ImagickException $error) {
+            respond(500, ['error' => 'Could not encode image thumbnail']);
+        }
+    }
     if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) {
         respond(500, ['error' => 'Image thumbnails are unavailable']);
     }
     $source = @imagecreatefromstring($bytes);
     if ($source === false) respond(400, ['error' => 'Could not decode image']);
-    $scale = min(1, MEDIA_THUMBNAIL_MAX_SIDE / max($width, $height));
-    $targetWidth = max(1, (int) round($width * $scale));
-    $targetHeight = max(1, (int) round($height * $scale));
     $target = imagecreatetruecolor($targetWidth, $targetHeight);
     if ($target === false) respond(500, ['error' => 'Could not create image thumbnail']);
     imagealphablending($target, false);
@@ -550,7 +580,7 @@ function storedMediaThumbnail($db, array $row): array
             }
             $mime = $row['mime_type'] === 'image/svg+xml'
                 ? 'image/svg+xml' : (@getimagesizefromstring($stored)['mime'] ?? null);
-            if (in_array($mime, ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml'], true)) {
+            if (in_array($mime, ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/svg+xml'], true)) {
                 $bytes = $stored;
             } else {
                 throw new RuntimeException('Stored image thumbnail is invalid');

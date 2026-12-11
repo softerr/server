@@ -14,13 +14,13 @@ function setPickerStatus(element, message, error = false, success = false) {
 }
 
 function imageUploadName(file, index) {
-  const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg' }[file.type] || 'png'
+  const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', 'image/gif': 'gif', 'image/svg+xml': 'svg' }[file.type] || 'png'
   return file.name || `Pasted image ${index + 1}.${extension}`
 }
 
 function isSupportedImage(file) {
-  return /^image\/(png|jpeg|webp|gif|svg\+xml)$/.test(file.type)
-    || (!file.type && /\.(png|jpe?g|webp|gif|svg)$/i.test(file.name || ''))
+  return /^image\/(png|jpeg|webp|avif|gif|svg\+xml)$/.test(file.type)
+    || (!file.type && /\.(png|jpe?g|webp|avif|gif|svg)$/i.test(file.name || ''))
 }
 
 export function createMediaPicker(section, { requestJson, responseError, setStatus = setPickerStatus,
@@ -37,7 +37,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
       <button type="button" class="image-library-close" data-close aria-label="Close image picker" title="Close">${removeIcon}</button>
     </div>
     <p data-library-description hidden></p>
-    <input type="file" data-image-upload-input accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.svg" multiple hidden>
+    <input type="file" data-image-upload-input accept="image/png,image/jpeg,image/webp,image/avif,.avif,image/gif,image/svg+xml,.svg" multiple hidden>
     <div class="image-library-controls">
       <div class="image-library-filters">
         <label class="field image-library-search">
@@ -296,7 +296,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
       const files = Array.from(event.dataTransfer.files || [])
       const supported = files.filter(isSupportedImage)
       if (!supported.length) {
-        setStatus(message, 'Drop PNG, JPEG, WebP, GIF, or SVG images.', true)
+        setStatus(message, 'Drop PNG, JPEG, WebP, AVIF, GIF, or SVG images.', true)
         return
       }
       showPendingImagePreview(supported, 'Dropped file', files.length - supported.length)
@@ -728,12 +728,12 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
       const items = await navigator.clipboard.read()
       const files = []
       for (const item of items) {
-        const type = ['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp', 'image/gif'].find((format) => item.types.includes(format))
+        const type = ['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif'].find((format) => item.types.includes(format))
         if (type) files.push(await item.getType(type))
       }
       if (!dialog.open || version !== dialogVersion) return
       if (!files.length) {
-        setStatus(status, 'Clipboard has no PNG, JPEG, WebP, GIF, or SVG image.', true)
+        setStatus(status, 'Clipboard has no PNG, JPEG, WebP, AVIF, GIF, or SVG image.', true)
       } else if (uploading) {
         setStatus(status, 'An image upload is already in progress.')
       } else {
@@ -767,7 +767,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
     event.preventDefault()
     const supported = images.filter(isSupportedImage)
     if (!supported.length && !svgText) {
-      setStatus(status, 'Paste a PNG, JPEG, WebP, GIF, or SVG image.', true)
+      setStatus(status, 'Paste a PNG, JPEG, WebP, AVIF, GIF, or SVG image.', true)
       return
     }
     if (uploading) {

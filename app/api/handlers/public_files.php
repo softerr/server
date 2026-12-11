@@ -180,7 +180,7 @@ function handleGetPublicFile(string $path, bool $head): never
     }
     $stream = $head ? null : @fopen($filePath, 'rb');
     if (!$head && $stream === false) respond(500, ['error' => 'Could not read file']);
-    $safeInline = in_array($row['mime_type'], ['image/png', 'image/jpeg', 'image/webp', 'image/gif'], true);
+    $safeInline = in_array($row['mime_type'], ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif'], true);
     header('Content-Type: ' . ($safeInline ? $row['mime_type'] : 'application/octet-stream'));
     header('Content-Length: ' . $row['size_bytes']);
     header('Content-Disposition: ' . ($safeInline ? 'inline' : 'attachment')

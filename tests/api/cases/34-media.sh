@@ -542,6 +542,26 @@ test_shared_media_across_users_and_quizzes() (
     "${API_TEST_BASE_URL%/}/api/media/images/${large_id}")"
   [[ "${response##*$'\n'}" == 204 ]] || { fail_test "large image cleanup failed: ${response}"; return 1; }
 
+  # Exercise the AVIF decoder with an image that requires a resized preview.
+  php -r '$image = new Imagick(); $image->newImage(640, 480, "red");
+    $image->setImageFormat("AVIF"); file_put_contents($argv[1], $image->getImageBlob());' "$large_file"
+  response="$(curl -sS -b "$admin_cookie" --data-binary @"$large_file" \
+    -H "X-Image-Name: api_test_${API_TEST_RUN_ID}.avif" -w $'\n%{http_code}' \
+    "${API_TEST_BASE_URL%/}/api/media/images")"
+  [[ "${response##*$'\n'}" == 201 ]] && jq -e \
+    '.mime_type == "image/avif" and .width == 640 and .height == 480' <<<"${response%$'\n'*}" >/dev/null \
+    || { fail_test "AVIF upload failed: ${response}"; return 1; }
+  local avif_id
+  avif_id="$(jq -er '.id' <<<"${response%$'\n'*}")"
+  curl -fsS -b "$admin_cookie" -D "$archive" -o "$thumbnail_file" "${API_TEST_BASE_URL%/}/api/media/images/${avif_id}"
+  cmp -s "$large_file" "$thumbnail_file" && grep -Eiq '^Content-Type: image/avif' "$archive" \
+    || { fail_test 'Saved AVIF bytes or MIME type changed'; return 1; }
+  curl -fsS -b "$admin_cookie" -o "$thumbnail_file" "${API_TEST_BASE_URL%/}/api/media/images/${avif_id}/thumbnail"
+  php -r '$size = getimagesize($argv[1]); exit($size && $size["mime"] === "image/webp"
+    && $size[0] === 320 && $size[1] === 240 ? 0 : 1);' "$thumbnail_file" \
+    || { fail_test 'AVIF thumbnail was not a 320 by 240 WebP'; return 1; }
+  curl -fsS -b "$admin_cookie" -X DELETE "${API_TEST_BASE_URL%/}/api/media/images/${avif_id}"
+
   printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10080 5040"><rect width="10080" height="5040" fill="red"/><!-- %s --></svg>\n' \
     "$API_TEST_RUN_ID" > "$svg_file"
   response="$(curl -sS -b "$admin_cookie" --data-binary @"$svg_file" \

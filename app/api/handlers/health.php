@@ -37,6 +37,9 @@ function checkMediaReadiness(): void
     if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) {
         respond(503, ['status' => 'unavailable', 'error' => 'Image thumbnail support is not ready']);
     }
+    if (!class_exists(Imagick::class) || !Imagick::queryFormats('AVIF') || !Imagick::queryFormats('WEBP')) {
+        respond(503, ['status' => 'unavailable', 'error' => 'AVIF thumbnail support is not ready']);
+    }
     foreach (['images', 'thumbnails', 'audio', 'files'] as $kind) {
         $directory = MEDIA_STORAGE_ROOT . '/' . $kind;
         if (!is_dir($directory) || !is_readable($directory) || !is_writable($directory)) {

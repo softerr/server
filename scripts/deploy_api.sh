@@ -126,6 +126,9 @@ fi
 if ! "php${php_version}" -m | grep -Fxiq dom; then
   missing_php_modules+=("php${php_version}-xml")
 fi
+if ! "php${php_version}" -m | grep -Fxiq imagick; then
+  missing_php_modules+=("php${php_version}-imagick")
+fi
 if (( ${#missing_php_modules[@]} > 0 )); then
   wait_for_apt_locks
   export DEBIAN_FRONTEND=noninteractive

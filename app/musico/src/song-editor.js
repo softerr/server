@@ -15,7 +15,7 @@ function albumArtworkName(match, mimeType) {
     if (encoder.encode(name + character).length > 240) break
     name += character
   }
-  const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[mimeType]
+  const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', 'image/gif': 'gif' }[mimeType]
   return `${name.trimEnd()}.${extension}`
 }
 
@@ -158,7 +158,7 @@ export function mountSongEditor(container, { requestJson, responseError, onSaved
           const coverResponse = await fetch(coverUrl, { credentials: 'omit' })
           if (!coverResponse.ok) throw new Error('iTunes artwork is unavailable.')
           const cover = await coverResponse.blob()
-          if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(cover.type)
+          if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'].includes(cover.type)
             || cover.size < 1 || cover.size > MAX_IMAGE_BYTES) {
             throw new Error('iTunes artwork exceeds the image limits.')
           }

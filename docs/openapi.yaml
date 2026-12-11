@@ -3108,7 +3108,7 @@ paths:
                       required: [id, mime_type, data]
                       properties:
                         id: {type: integer, format: int64}
-                        mime_type: {type: string, enum: [image/png, image/jpeg, image/webp]}
+                        mime_type: {type: string, enum: [image/png, image/jpeg, image/webp, image/avif, image/gif]}
                         data: {type: string, contentEncoding: base64}
         '400':
           description: Invalid image IDs.
@@ -3162,7 +3162,7 @@ paths:
       tags: [Media]
       operationId: uploadImage
       summary: Upload or reuse a personal image
-      description: PNG, JPEG, WebP, or SVG, at most 6 MiB and 4096 pixels per side. SVG files are stored and served as SVG; viewBox coordinates are not treated as pixel dimensions. A mobile access token can upload to its owner's personal library. An API token with app edit access and media:write can set `for=musico` or `for=mdb` to upload into its creator's library. A selected-resource grant also requires resource_id. If identical bytes exist in the shared library, returns the shared entry without charging personal quota. Otherwise personal storage is limited to 1024 images and 256 MiB across apps.
+      description: PNG, JPEG, WebP, AVIF, GIF, or SVG, at most 6 MiB and 4096 pixels per side. SVG files are stored and served as SVG; viewBox coordinates are not treated as pixel dimensions. A mobile access token can upload to its owner's personal library. An API token with app edit access and media:write can set `for=musico` or `for=mdb` to upload into its creator's library. A selected-resource grant also requires resource_id. If identical bytes exist in the shared library, returns the shared entry without charging personal quota. Otherwise personal storage is limited to 1024 images and 256 MiB across apps.
       security:
         - sessionCookie: []
         - apiBearer: []
@@ -3211,7 +3211,7 @@ paths:
       tags: [Media]
       operationId: searchOnlineImages
       summary: Search importable Wikimedia Commons images
-      description: Returns up to 20 PNG, JPEG, or WebP images within the current upload size and dimension limits. Results contain thumbnails; files are saved only when imported.
+      description: Returns up to 20 PNG, JPEG, WebP, AVIF, or GIF images within the current upload size and dimension limits. Results contain thumbnails; files are saved only when imported.
       security:
         - sessionCookie: []
         - apiBearer: []
@@ -3742,6 +3742,10 @@ paths:
               schema: {type: string, format: binary}
             image/webp:
               schema: {type: string, format: binary}
+            image/avif:
+              schema: {type: string, format: binary}
+            image/gif:
+              schema: {type: string, format: binary}
             image/svg+xml:
               schema: {type: string, format: binary}
         '401':
@@ -3775,6 +3779,10 @@ paths:
             image/jpeg:
               schema: {type: string, format: binary}
             image/webp:
+              schema: {type: string, format: binary}
+            image/avif:
+              schema: {type: string, format: binary}
+            image/gif:
               schema: {type: string, format: binary}
             image/svg+xml:
               schema: {type: string, format: binary}
@@ -5361,7 +5369,7 @@ components:
           description: Image filename, initially the uploaded filename.
         mime_type:
           type: string
-          enum: [image/png, image/jpeg, image/webp, image/svg+xml]
+          enum: [image/png, image/jpeg, image/webp, image/avif, image/gif, image/svg+xml]
         width:
           type: integer
         height:
