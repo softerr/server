@@ -14,7 +14,7 @@
     "vite": "^8.4.0",
     "@eslint/js": "10.0.1",
     "eslint": "10.16.0",
-    "globals": "17.14.0"
+    "globals": "17.15.0"
   },
   "dependencies": {
     "@softerr/shared": "file:../shared"
