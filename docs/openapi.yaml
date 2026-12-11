@@ -3162,7 +3162,7 @@ paths:
       tags: [Media]
       operationId: uploadImage
       summary: Upload or reuse a personal image
-      description: PNG, JPEG, WebP, or SVG, at most 6 MiB and 4096 pixels per side. SVG files are stored and served as SVG; viewBox coordinates are not treated as pixel dimensions. A mobile access token can upload to its owner's personal library. An API token with app edit access and media:write can set `for=musico` or `for=mdb` to upload into its creator's library. A selected-resource grant also requires resource_id. If identical bytes exist in the shared library, returns the shared entry without charging personal quota. Otherwise personal storage is limited to 1024 images and 64 MiB across apps.
+      description: PNG, JPEG, WebP, or SVG, at most 6 MiB and 4096 pixels per side. SVG files are stored and served as SVG; viewBox coordinates are not treated as pixel dimensions. A mobile access token can upload to its owner's personal library. An API token with app edit access and media:write can set `for=musico` or `for=mdb` to upload into its creator's library. A selected-resource grant also requires resource_id. If identical bytes exist in the shared library, returns the shared entry without charging personal quota. Otherwise personal storage is limited to 1024 images and 256 MiB across apps.
       security:
         - sessionCookie: []
         - apiBearer: []

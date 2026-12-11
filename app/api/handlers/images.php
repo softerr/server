@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 const MEDIA_IMAGE_MAX_BYTES = 6291456;
-const MEDIA_PERSONAL_MAX_BYTES = 67108864;
+const MEDIA_PERSONAL_MAX_BYTES = 256 * 1024 * 1024;
 const MEDIA_PERSONAL_MAX_COUNT = 1024;
 const MEDIA_THUMBNAIL_MAX_SIDE = 320;
 const QUIZ_IMAGE_REFERENCE_PATH = '$.** ? (@.image_id == $id || @.answer_image_id == $id || @.keyword_image_id == $id || @.definition_image_id == $id || @.name_image_id == $id)';
@@ -279,7 +279,8 @@ function saveMediaImage($db, int $authUserId, string $name, string $bytes,
     $used = pg_fetch_assoc($usage);
     if ((int) $used['total'] >= MEDIA_PERSONAL_MAX_COUNT
         || (int) $used['bytes'] + strlen($bytes) > MEDIA_PERSONAL_MAX_BYTES) {
-        respond(409, ['error' => 'Image library is full (' . MEDIA_PERSONAL_MAX_COUNT . ' images or 64 MiB)']);
+        respond(409, ['error' => sprintf('Image library is full (%d images or %d MiB)',
+            MEDIA_PERSONAL_MAX_COUNT, intdiv(MEDIA_PERSONAL_MAX_BYTES, 1024 * 1024))]);
     }
 
     $blobId = mediaBlobId($db, $hash, $bytes, $mime, $width, $height);
