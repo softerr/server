@@ -542,9 +542,15 @@ test_shared_media_across_users_and_quizzes() (
     "${API_TEST_BASE_URL%/}/api/media/images/${large_id}")"
   [[ "${response##*$'\n'}" == 204 ]] || { fail_test "large image cleanup failed: ${response}"; return 1; }
 
-  # Exercise the AVIF decoder with an image that requires a resized preview.
-  php -r '$image = new Imagick(); $image->newImage(640, 480, "red");
-    $image->setImageFormat("AVIF"); file_put_contents($argv[1], $image->getImageBlob());' "$large_file"
+  # A 640x480 AVIF exercises thumbnail resizing on runners with decode-only support.
+  base64 -d > "$large_file" <<'AVIF'
+AAAAHGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZgAAAOptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABw
+aWN0AAAAAAAAAAAAAAAAAAAAAA5waXRtAAAAAAABAAAAImlsb2MAAAAAREAAAQABAAAAAAEOAAEA
+AAAAAAAAMwAAACNpaW5mAAAAAAABAAAAFWluZmUCAAAAAAEAAGF2MDEAAAAAamlwcnAAAABLaXBj
+bwAAABNjb2xybmNseAACAAIABoAAAAAMYXYxQ4EEDAAAAAAUaXNwZQAAAAAAAAKAAAAB4AAAABBw
+aXhpAAAAAAMICAgAAAAXaXBtYQAAAAAAAAABAAEEgYIDhAAAADttZGF0EgAKBxkmJ/77QhAyJhH8
+AAASAAQBxMsxDpv6dXINSX6P3VXyAYX17eRxIJr0i/bJFbXp
+AVIF
   response="$(curl -sS -b "$admin_cookie" --data-binary @"$large_file" \
     -H "X-Image-Name: api_test_${API_TEST_RUN_ID}.avif" -w $'\n%{http_code}' \
     "${API_TEST_BASE_URL%/}/api/media/images")"
