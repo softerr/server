@@ -21,7 +21,7 @@
     "@audio/neural-separate": "^0.7.1",
     "@audio/resample-sinc": "^1.4.0",
     "@softerr/shared": "file:../shared",
-    "music-metadata": "^13.0.4",
+    "music-metadata": "^13.1.0",
     "onnxruntime-web": "^1.29.0"
   }
 }
