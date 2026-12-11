@@ -267,11 +267,12 @@ function handleStartQuizAttempt(int $quizId): never
         if (pg_affected_rows($snapshot) === 0) respond(409, ['error' => 'Quiz has no questions']);
         $ids = attemptSourceIds($db, (int) $attempt['id']);
         $randomize = $attempt['randomize_questions'] === 't';
-        if ($attempt['question_limit'] === null) {
+        $count = $attempt['question_limit'] === null ? count($ids) : (int) $attempt['question_limit'];
+        if ($count > 0 && $count <= count($ids)) {
             if ($randomize) shuffle($ids);
-            $selected = $ids;
+            $selected = array_slice($ids, 0, $count);
         } else {
-            $count = max(1, (int) $attempt['question_limit']);
+            $count = max(1, $count);
             $selected = [];
             for ($position = 1; $position <= $count; $position++) {
                 $selected[] = chooseAttemptSource($ids, $position, $randomize,

@@ -5218,7 +5218,7 @@ components:
           type: [integer, 'null']
           minimum: 0
           maximum: 1000
-          description: "null means All questions once; 0 continues until Finish; a positive number asks that many. Numeric modes cycle in order or draw randomly with repeats, but random draws do not repeat the previous question unless the bank has only one question."
+          description: "null asks all questions once. A positive limit at or below the bank size asks that many distinct questions in saved or randomized order. Larger limits and 0 (until Finish) cycle in saved order or draw randomly, avoiding consecutive repeats when multiple questions are available."
         time_limit_seconds:
           type: [integer, 'null']
           minimum: 1

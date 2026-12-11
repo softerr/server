@@ -19,6 +19,18 @@ test('Until finish follows quiz order and wraps around', () => {
   assert.deepEqual(asked(sequence, 7), [1, 2, 3, 1, 2, 3, 1])
 })
 
+test('a fixed count within the bank selects distinct questions', () => {
+  const bank = [...questions, { id: 4 }]
+  for (const limit of [3, 4]) {
+    const ordered = createPreviewQuestionSequence(bank, { question_limit: limit, randomize_questions: false })
+    assert.deepEqual(asked(ordered, limit), [1, 2, 3, 4].slice(0, limit))
+
+    const randomized = createPreviewQuestionSequence(bank, { question_limit: limit, randomize_questions: true }, () => 0)
+    assert.equal(randomized.initialCount, limit)
+    assert.deepEqual(asked(randomized, limit), [2, 3, 4, 1].slice(0, limit))
+  }
+})
+
 test('randomized repeated questions never appear back to back when alternatives exist', () => {
   for (const limit of [0, 30]) {
     const sequence = createPreviewQuestionSequence(questions,

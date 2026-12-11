@@ -858,22 +858,26 @@ test_auth_login_session_lifecycle() {
   [[ "${response##*$'\n'}" == 200 ]] || { fail_test "could not finish fixed ordered attempt: ${response}"; return 1; }
   jq -e '(.questions | length) == 15 and .questions[0].source_question_id == .questions[13].source_question_id and ([.questions[].id] | unique | length) == 15' \
     <<<"${response%$'\n'*}" >/dev/null || { fail_test "fixed count did not cycle in order: ${response}"; return 1; }
-  response="$(curl -sS -b "${cookie_file}" -X PATCH -H 'Content-Type: application/json' \
-    --data '{"name":"World map","randomize_questions":true,"question_limit":30}' \
-    -w $'\n%{http_code}' "${API_TEST_BASE_URL%/}/api/quiz/quizzes/${quiz_id}")"
-  [[ "${response##*$'\n'}" == 200 ]] || { fail_test "could not configure fixed random mode: ${response}"; return 1; }
-  response="$(curl -sS -b "${cookie_file}" -X POST -w $'\n%{http_code}' "${attempt_path}")"
-  if [[ "${response##*$'\n'}" != 200 ]] || ! jq -e \
-    '(.questions | length) == 1 and .question_count == 30' \
-    <<<"${response%$'\n'*}" >/dev/null; then
-    fail_test "fixed random mode repeated an adjacent question: ${response}"
-    return 1
-  fi
-  local fixed_random_id
-  fixed_random_id="$(jq -r '.id' <<<"${response%$'\n'*}")"
-  response="$(curl -sS -b "${cookie_file}" -X POST -w $'\n%{http_code}' "${attempt_path}/${fixed_random_id}/complete")"
-  jq -e '((.questions | length) == 30) and ([.questions[].source_question_id] as $ids | all(range(1; ($ids | length)); $ids[.] != $ids[. - 1]))' \
-    <<<"${response%$'\n'*}" >/dev/null || { fail_test "fixed random mode repeated an adjacent question: ${response}"; return 1; }
+  local fixed_limit fixed_random_id
+  for fixed_limit in 12 13 30; do
+    response="$(curl -sS -b "${cookie_file}" -X PATCH -H 'Content-Type: application/json' \
+      --data "$(jq -nc --argjson limit "$fixed_limit" '{name:"World map",randomize_questions:true,question_limit:$limit}')" \
+      -w $'\n%{http_code}' "${API_TEST_BASE_URL%/}/api/quiz/quizzes/${quiz_id}")"
+    [[ "${response##*$'\n'}" == 200 ]] || { fail_test "could not configure fixed random mode: ${response}"; return 1; }
+    response="$(curl -sS -b "${cookie_file}" -X POST -w $'\n%{http_code}' "${attempt_path}")"
+    if [[ "${response##*$'\n'}" != 200 ]] || ! jq -e --argjson limit "$fixed_limit" \
+      '(.questions | length) == 1 and .question_count == $limit' <<<"${response%$'\n'*}" >/dev/null; then
+      fail_test "fixed random attempt has incorrect question count: ${response}"
+      return 1
+    fi
+    fixed_random_id="$(jq -r '.id' <<<"${response%$'\n'*}")"
+    response="$(curl -sS -b "${cookie_file}" -X POST -w $'\n%{http_code}' "${attempt_path}/${fixed_random_id}/complete")"
+    jq -e --argjson limit "$fixed_limit" --argjson sources "$all_sources" \
+      '[.questions[].source_question_id] as $ids | ($ids | length) == $limit and
+       (if $limit <= ($sources | length) then ($ids | unique | length) == $limit
+        else all(range(1; $limit); $ids[.] != $ids[. - 1]) end)' \
+      <<<"${response%$'\n'*}" >/dev/null || { fail_test "unexpected question sequence for limit ${fixed_limit}: ${response}"; return 1; }
+  done
   response="$(curl -sS -b "${cookie_file}" -X POST -H 'Content-Type: application/json' \
     --data "{\"after\":${random_after}}" -w $'\n%{http_code}' \
     "${attempt_path}/${random_attempt_id}/next")"
