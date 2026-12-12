@@ -323,7 +323,6 @@ startAuthApp({
   publicViews: ['apps'],
   views: ['users', 'media', 'backups', 'tokens'],
   links: [
-    { view: 'apps', label: 'Apps' },
     { view: 'media', label: 'Media', roles: ['user', 'mod', 'admin'] },
     { view: 'users', label: 'Users', roles: ['admin'] },
     { view: 'backups', label: 'Backups', roles: ['admin'] },

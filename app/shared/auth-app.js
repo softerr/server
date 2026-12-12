@@ -298,19 +298,20 @@ export function startAuthApp(config) {
 
   function render() {
     const view = currentView()
-    const visibleLinks = config.links.filter(({ roles }) => !roles || roles.includes(currentUser?.role))
-    const links = (currentUser || config.showLinksWhenLoggedOut) && visibleLinks.length
-      ? `<div class="site-links">${visibleLinks.map(({ view: linkView, label }) =>
-          `<a class="site-link${view === linkView ? ' is-active' : ''}" href="#${linkView}"${view === linkView ? ' aria-current="page"' : ''}>${label}</a>`
-        ).join('')}</div>`
-      : ''
+    const visibleLinks = [{ view: 'apps', label: 'Apps', href: '/#apps' }]
+    if (currentUser || config.showLinksWhenLoggedOut) {
+      visibleLinks.push(...config.links.filter(({ roles }) => !roles || roles.includes(currentUser?.role)))
+    }
     app.innerHTML = `
       <header class="site-header">
         <nav class="site-nav" aria-label="${config.name} navigation">
           <a class="site-brand" href="${config.homeHref}">${config.name}</a>
+          <div class="site-links">${visibleLinks.map(({ view: linkView, label, href }) =>
+            `<a class="site-link${view === linkView ? ' is-active' : ''}" href="${href ?? `#${linkView}`}"${view === linkView ? ' aria-current="page"' : ''}>${label}</a>`
+          ).join('')}</div>
           ${currentUser
-            ? `${links}<div class="site-account"><span id="nav-username"></span><button class="nav-logout" type="button" id="logout-button" aria-label="Log out" title="Log out">${logoutIcon}</button></div>`
-            : `${links}${config.showGuestLogin ? '<button class="nav-login" type="button" data-view="login">Log in</button>' : ''}`}
+            ? `<div class="site-account"><span id="nav-username"></span><button class="nav-logout" type="button" id="logout-button" aria-label="Log out" title="Log out">${logoutIcon}</button></div>`
+            : config.showGuestLogin ? '<button class="nav-login" type="button" data-view="login">Log in</button>' : ''}
         </nav>
       </header>
       <div id="page"></div>
