@@ -353,12 +353,13 @@ function handleImportQuiz(): never
         respond(400, ['error' => 'Invalid quiz export']);
     }
     [$name, $description, $playStyle, $showCorrectAnswers, $randomize, $questionLimit, , $timeLimit, , $allowGoBack, $isPublic, $randomizeAnswers] = readQuizFields($payload);
+    $banks = readAnswerBanks($payload['answer_banks'] ?? []);
     $questions = [];
     foreach ($payload['questions'] as $question) {
         if (!is_array($question)) {
             respond(400, ['error' => 'Invalid quiz question']);
         }
-        $questions[] = readQuestionFields($question);
+        $questions[] = readQuestionFields($question, $banks);
     }
 
     $images = $payload['images'] ?? null;
@@ -430,6 +431,8 @@ function handleImportQuiz(): never
         }
     }
     $quiz = insertQuizRow($db, $localUserId, $name, $description, $playStyle, $showCorrectAnswers, $randomize, $questionLimit, $timeLimit, $allowGoBack, $isPublic, $randomizeAnswers, $error);
+    if ($banks && @pg_query_params($db, 'UPDATE public.quiz SET answer_banks = $1::jsonb WHERE id = $2',
+        [json_encode($banks, JSON_THROW_ON_ERROR), $quiz['id']]) === false) respond(500, ['error' => $error]);
     foreach ($questions as $position => [$template, $prompt, $config, $questionTimeLimit]) {
         $details = json_decode($config, true, 512, JSON_THROW_ON_ERROR);
         remapQuizImageIds($details, $imageIds);
@@ -484,8 +487,9 @@ function handleExportQuizZip(int $quizId): never
     $user = currentSessionUser();
     $grantOwnerId = quizGrantOwnerId($user, $quizId);
     $db = connectAppDb('quiz');
+    if (@pg_query($db, 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY') === false) respond(500, ['error' => 'Failed to export quiz']);
     $owner = @pg_query_params($db,
-        'SELECT q.name, q.description, q.play_style, q.show_correct_answers, q.is_public, q.allow_go_back, q.randomize_questions, q.randomize_answers, q.question_limit, q.time_limit_seconds, q.user_id FROM public.quiz q
+        'SELECT q.name, q.answer_banks, q.description, q.play_style, q.show_correct_answers, q.is_public, q.allow_go_back, q.randomize_questions, q.randomize_answers, q.question_limit, q.time_limit_seconds, q.user_id FROM public.quiz q
          JOIN public."user" u ON u.id = q.user_id
          WHERE q.id = $1 AND (u.auth_user_id = $2 OR u.auth_user_id = $3)',
         [$quizId, $user['id'], $grantOwnerId]);
@@ -504,6 +508,7 @@ function handleExportQuizZip(int $quizId): never
             'time_limit_seconds' => $row['time_limit_seconds'] === null ? null : (int) $row['time_limit_seconds']];
         array_push($imageIds, ...imageIdsFromConfig($config));
     }
+    if (@pg_query($db, 'COMMIT') === false) respond(500, ['error' => 'Failed to export quiz']);
     $imageIds = array_values(array_unique($imageIds));
     $path = tempnam(sys_get_temp_dir(), 'quiz-export-');
     if ($path === false) respond(500, ['error' => 'Failed to export quiz']);
@@ -522,6 +527,7 @@ function handleExportQuizZip(int $quizId): never
         'randomize_answers' => $quiz['randomize_answers'] === 't',
         'question_limit' => $quiz['question_limit'] === null ? null : (int) $quiz['question_limit'],
         'time_limit_seconds' => $quiz['time_limit_seconds'] === null ? null : (int) $quiz['time_limit_seconds'],
+        'answer_banks' => json_decode($quiz['answer_banks'], true, 512, JSON_THROW_ON_ERROR),
         'questions' => $questions, 'images' => [],
     ];
     $mediaDb = connectMediaDb();

@@ -4600,6 +4600,41 @@ paths:
         '404':
           description: Attempt not found.
 
+  /quiz/quizzes/{quizId}/answer-banks/{bankId}:
+    parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+      - name: bankId
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/AnswerBankId' }
+    put:
+      tags: [Quizzes]
+      operationId: saveQuizAnswerBank
+      summary: Create or replace a named bank and update linked choices
+      security: [{ sessionCookie: [] }, { apiBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnswerBankInput' }
+      responses:
+        '200': { $ref: '#/components/responses/QuizAnswerBanks' }
+        '400': { description: Invalid bank name or answers. }
+        '404': { description: Quiz unavailable. }
+        '409': { description: Quiz bank limit reached or a removed answer is marked correct. }
+    delete:
+      tags: [Quizzes]
+      operationId: deleteQuizAnswerBank
+      summary: Delete an unused answer bank
+      security: [{ sessionCookie: [] }, { apiBearer: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/QuizAnswerBanks' }
+        '404': { description: Quiz or bank unavailable. }
+        '409': { description: A question still uses the bank. }
+
   /quiz/quizzes/{quizId}/questions:
     parameters:
       - name: quizId
@@ -4623,8 +4658,9 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [questions]
+                required: [questions, answer_banks]
                 properties:
+                  answer_banks: { $ref: '#/components/schemas/AnswerBanks' }
                   questions:
                     type: array
                     items:
@@ -4922,6 +4958,15 @@ components:
         type: string
 
   responses:
+    QuizAnswerBanks:
+      description: Updated quiz answer banks.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [answer_banks]
+            properties:
+              answer_banks: { $ref: '#/components/schemas/AnswerBanks' }
     InternalError:
       description: Internal or database failure; the error text may vary.
       content:
@@ -5241,6 +5286,34 @@ components:
         created:
           type: string
           description: PostgreSQL timestamp without timezone, formatted as YYYY-MM-DD HH:MM:SS.
+    AnswerBankId:
+      type: string
+      pattern: '^[a-zA-Z0-9_-]{1,64}$'
+    AnswerBankInput:
+      type: object
+      required: [name, answers]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 100, description: Up to 100 bytes. }
+        answers:
+          type: array
+          minItems: 2
+          maxItems: 100
+          items:
+            type: object
+            required: [id, text]
+            properties:
+              id: { $ref: '#/components/schemas/AnswerBankId' }
+              text: { type: string, minLength: 1, maxLength: 150, description: Up to 150 bytes. }
+    AnswerBanks:
+      type: array
+      maxItems: 100
+      items:
+        allOf:
+          - $ref: '#/components/schemas/AnswerBankInput'
+          - type: object
+            required: [id]
+            properties:
+              id: { $ref: '#/components/schemas/AnswerBankId' }
     QuizExport:
       type: object
       required: [format, version, name, description, questions, images]
@@ -5287,6 +5360,7 @@ components:
           minimum: 1
           maximum: 86400
           default: null
+        answer_banks: { $ref: '#/components/schemas/AnswerBanks' }
         questions:
           type: array
           maxItems: 1000
@@ -5439,6 +5513,9 @@ components:
         bound them. Answers and sample answers have the limits described there.
         Optional `config.image_id` and `config.answer_image_id` refer to reusable
         personal images owned by the account or published shared images. Choice options may also have `image_id`.
+        Choice questions may link to a quiz bank with `answer_bank_id` and
+        `correct_answer_ids`. Optional `incorrect_answer_ids` lists the incorrect answers to display.
+        By default all incorrect answers are included. The server derives the options in bank order.
         Match pairs may use `keyword_image_id` and `definition_image_id`;
         categories may use `name_image_id`. Ordering items, blank answers, and
         category items are `{text, image_id?}` objects. The same

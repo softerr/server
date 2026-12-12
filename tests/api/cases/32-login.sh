@@ -942,7 +942,7 @@ test_auth_login_session_lifecycle() {
 
   local import_path import_id import_body
   import_path="${API_TEST_BASE_URL%/}/api/quiz/quizzes/import"
-  import_body='{"format":"softerr-quiz","version":1,"name":"Imported quiz","description":"From JSON","play_style":"game_show","show_correct_answers":true,"randomize_questions":true,"randomize_answers":true,"question_limit":0,"questions":[{"template":"no_answer","prompt":"First","config":{}},{"template":"ordering","prompt":"Second","config":{"items":[{"text":"A"},{"text":"B"}]}}],"images":[]}'
+  import_body='{"format":"softerr-quiz","version":1,"name":"Imported quiz","description":"From JSON","play_style":"game_show","show_correct_answers":true,"randomize_questions":true,"randomize_answers":true,"question_limit":0,"answer_banks":[{"id":"letters","name":"Letters","answers":[{"id":"a","text":"A"},{"id":"b","text":"B"},{"id":"c","text":"C"}]}],"questions":[{"template":"one_choice","prompt":"First","config":{"answer_bank_id":"letters","correct_answer_ids":["a"],"incorrect_answer_ids":["b"]}},{"template":"ordering","prompt":"Second","config":{"items":[{"text":"A"},{"text":"B"}]}}],"images":[]}'
   response="$(curl -sS -b "${cookie_file}" -H 'Content-Type: application/json' \
     --data "${import_body}" -w $'\n%{http_code}' "${import_path}")"
   import_id="$(jq -r '.id // empty' <<<"${response%$'\n'*}")"
@@ -956,7 +956,9 @@ test_auth_login_session_lifecycle() {
   response="$(curl -sS -b "${cookie_file}" -w $'\n%{http_code}' \
     "${API_TEST_BASE_URL%/}/api/quiz/quizzes/${import_id}/questions")"
   if [[ "${response##*$'\n'}" != 200 ]] || ! jq -e \
-    '.questions | length == 2 and .[0].prompt == "First" and .[1].config.items == [{"text":"A"}, {"text":"B"}]' \
+    '.answer_banks[0].id == "letters" and (.questions | length == 2 and .[0].prompt == "First"
+      and .[0].config.options == [{"text":"A","correct":true},{"text":"B","correct":false}]
+      and .[1].config.items == [{"text":"A"}, {"text":"B"}])' \
     <<<"${response%$'\n'*}" >/dev/null; then
     rm -f "${cookie_file}"
     fail_test "imported questions were not saved in order: ${response}"
@@ -977,6 +979,9 @@ test_auth_login_session_lifecycle() {
       && ($manifest["randomize_questions"] ?? null) === true
       && ($manifest["randomize_answers"] ?? null) === true
       && ($manifest["question_limit"] ?? null) === 0
+      && ($manifest["answer_banks"][0]["id"] ?? null) === "letters"
+      && ($manifest["questions"][0]["config"]["correct_answer_ids"] ?? null) === ["a"]
+      && ($manifest["questions"][0]["config"]["incorrect_answer_ids"] ?? null) === ["b"]
       && count($manifest["questions"] ?? []) === 2
       && str_contains($json, "\n    \"version\": 1,") ? 0 : 1);
   ' "${zip_file}"; then

@@ -1,3 +1,4 @@
+import { collectBankChoices, renderBankChoices } from './bank-choices.js'
 import { addImagesIcon, imageIcon, removeIcon, swapSidesIcon } from './icons.js'
 import { collectDiagramConfig, disposeDiagramConfig, renderDiagramConfig } from './labeled-diagram.js'
 import { removeEmptyRowOnBackspace } from './field-navigation.js'
@@ -73,7 +74,7 @@ function iconButton(button, label, icon) {
   return button
 }
 
-export function renderConfig(form, template, config = {}, imageLibrary) {
+export function renderConfig(form, template, config = {}, imageLibrary, bank = null) {
   const fields = form.querySelector('[data-config-fields]')
   const answerImage = form.querySelector('[data-answer-image]')
   form.querySelector('[data-card-status]').before(answerImage)
@@ -279,6 +280,10 @@ export function renderConfig(form, template, config = {}, imageLibrary) {
     const placeholder = rowPlaceholder('Option', addOption, '[data-wheel-option]', null, 80)
     placeholder.classList.add('is-text-list')
     fields.append(help, rows, placeholder)
+    return
+  }
+  if (bank) {
+    fields.append(renderBankChoices(form, template, bank, config))
     return
   }
   if (template === 'multiple_choice' || template === 'one_choice' || template === 'match') {
@@ -754,8 +759,11 @@ export function collectConfig(form, template) {
     const id = container.querySelector('[data-image-id]').value
     return id ? { text, image_id: Number(id) } : { text }
   }
+  const bankChoices = fields.querySelector('[data-bank-id]')
   let config
-  if (template === 'multiple_choice' || template === 'one_choice') {
+  if (bankChoices) {
+    config = collectBankChoices(bankChoices)
+  } else if (template === 'multiple_choice' || template === 'one_choice') {
     config = { options: [...fields.querySelectorAll('.question-config-row')].map((row) => ({
       text: row.querySelector('[data-option-text]').value.trim(),
       correct: row.querySelector('[data-correct]').checked,

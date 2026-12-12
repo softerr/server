@@ -1,16 +1,8 @@
+import { shuffle } from './shuffle.js'
 import { createPreviewQuestionSequence } from './question-sequence.js'
 
 export function createPreviewSource(quiz, questions) {
   const sequence = createPreviewQuestionSequence(questions, quiz)
-
-  function shuffle(items) {
-    const copy = [...items]
-    for (let index = copy.length - 1; index > 0; index--) {
-      const other = Math.floor(Math.random() * (index + 1))
-      ;[copy[index], copy[other]] = [copy[other], copy[index]]
-    }
-    return copy
-  }
 
   function present(source) {
     if (!quiz.randomize_answers) return source

@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS public.quiz (
     time_limit_seconds INTEGER CHECK (time_limit_seconds BETWEEN 1 AND 86400),
     created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+ALTER TABLE public.quiz ADD COLUMN IF NOT EXISTS answer_banks JSONB NOT NULL DEFAULT '[]'::jsonb;
 CREATE INDEX IF NOT EXISTS quiz_user_id_id_idx
     ON public.quiz (user_id, id DESC);
 CREATE INDEX IF NOT EXISTS quiz_public_id_idx

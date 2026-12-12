@@ -64,7 +64,7 @@ function distinctQuestionItems(array $items): bool
     return count(array_unique($keys)) === count($keys);
 }
 
-function readQuestionFields(?array $payload): array
+function readQuestionFields(?array $payload, array $banks = []): array
 {
     if ($payload === null) {
         respond(400, ['error' => 'Invalid question']);
@@ -86,6 +86,18 @@ function readQuestionFields(?array $payload): array
     }
 
     $normalized = [];
+    if (array_key_exists('answer_bank_id', $config)) {
+        $id = $config['answer_bank_id'];
+        $bank = is_string($id) ? (array_column($banks, null, 'id')[$id] ?? null) : null;
+        if (!$bank || !in_array($template, ['multiple_choice', 'one_choice'], true)) {
+            respond(400, ['error' => 'Choose a bank from this quiz for a choice question']);
+        }
+        $incorrectIds = $config['incorrect_answer_ids'] ?? null;
+        $config['options'] = bankChoiceOptions($bank, $config['correct_answer_ids'] ?? null, $incorrectIds);
+        if ($incorrectIds !== null) $normalized['incorrect_answer_ids'] = $incorrectIds;
+        $normalized['answer_bank_id'] = $id;
+        $normalized['correct_answer_ids'] = $config['correct_answer_ids'];
+    }
     if ($template === 'multiple_choice' || $template === 'one_choice') {
         $options = $config['options'] ?? null;
         if (!is_array($options) || !array_is_list($options) || count($options) < 2) {
@@ -295,9 +307,10 @@ function handleListQuestions(int $quizId): never
     $user = currentSessionUser();
     $grantOwnerId = quizGrantOwnerId($user, $quizId);
     $db = connectAppDb('quiz');
+    if (@pg_query($db, 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY') === false) respond(500, ['error' => 'Failed to load questions']);
     $owner = @pg_query_params(
         $db,
-        'SELECT q.id FROM public.quiz q JOIN public."user" u ON u.id = q.user_id
+        'SELECT q.answer_banks FROM public.quiz q JOIN public."user" u ON u.id = q.user_id
          WHERE q.id = $1 AND (u.auth_user_id = $2 OR u.auth_user_id = $3)',
         [$quizId, $user['id'], $grantOwnerId]
     );
@@ -320,14 +333,16 @@ function handleListQuestions(int $quizId): never
     while ($row = pg_fetch_assoc($result)) {
         $questions[] = publicQuestion($row);
     }
-    respond(200, ['questions' => $questions]);
+    $banks = json_decode(pg_fetch_result($owner, 0, 'answer_banks'), true, 512, JSON_THROW_ON_ERROR);
+    if (@pg_query($db, 'COMMIT') === false) respond(500, ['error' => 'Failed to load questions']);
+    respond(200, ['questions' => $questions, 'answer_banks' => $banks]);
 }
 
 function handleCreateQuestion(int $quizId): never
 {
     $user = currentSessionUser();
     $grantOwnerId = quizGrantOwnerId($user, $quizId, true);
-    [$template, $prompt, $config, $timeLimit] = readQuestionFields(readJsonBody(QUESTION_BODY_MAX_BYTES));
+    $payload = readJsonBody(QUESTION_BODY_MAX_BYTES);
     $db = connectAppDb('quiz');
     if (@pg_query($db, 'BEGIN') === false) {
         respond(500, ['error' => 'Failed to create question']);
@@ -335,21 +350,9 @@ function handleCreateQuestion(int $quizId): never
     if (@pg_query_params($db, 'SELECT pg_advisory_xact_lock($1)', [$user['id']]) === false) {
         respond(500, ['error' => 'Failed to create question']);
     }
+    $banks = lockQuizAnswerBanks($db, $quizId, $user, $grantOwnerId);
+    [$template, $prompt, $config, $timeLimit] = readQuestionFields($payload, $banks);
     verifyQuestionImages($db, $user, $config);
-    $owner = @pg_query_params(
-        $db,
-        'SELECT q.id FROM public.quiz q JOIN public."user" u ON u.id = q.user_id
-         WHERE q.id = $1 AND (u.auth_user_id = $2 OR u.auth_user_id = $3) FOR UPDATE OF q',
-        [$quizId, $user['id'], $grantOwnerId]
-    );
-    if ($owner === false) {
-        @pg_query($db, 'ROLLBACK');
-        respond(500, ['error' => 'Failed to create question']);
-    }
-    if (pg_num_rows($owner) === 0) {
-        @pg_query($db, 'ROLLBACK');
-        respond(404, ['error' => 'Quiz not found']);
-    }
     $count = @pg_query_params($db, 'SELECT COUNT(*) FROM public.question WHERE quiz_id = $1', [$quizId]);
     if ($count === false) {
         @pg_query($db, 'ROLLBACK');
@@ -451,12 +454,14 @@ function handleUpdateQuestion(int $quizId, int $questionId): never
 {
     $user = currentSessionUser();
     $grantOwnerId = quizGrantOwnerId($user, $quizId, true);
-    [$template, $prompt, $config, $timeLimit, $timeLimitProvided] = readQuestionFields(readJsonBody(QUESTION_BODY_MAX_BYTES));
+    $payload = readJsonBody(QUESTION_BODY_MAX_BYTES);
     $db = connectAppDb('quiz');
     if (@pg_query($db, 'BEGIN') === false
         || @pg_query_params($db, 'SELECT pg_advisory_xact_lock($1)', [$user['id']]) === false) {
         respond(500, ['error' => 'Failed to update question']);
     }
+    $banks = lockQuizAnswerBanks($db, $quizId, $user, $grantOwnerId);
+    [$template, $prompt, $config, $timeLimit, $timeLimitProvided] = readQuestionFields($payload, $banks);
     verifyQuestionImages($db, $user, $config);
     $result = @pg_query_params(
         $db,

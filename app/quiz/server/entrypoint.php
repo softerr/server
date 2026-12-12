@@ -13,6 +13,7 @@ require_once __DIR__ . '/apps/quiz/images.php';
 require_once __DIR__ . '/apps/quiz/import_recovery.php';
 require_once __DIR__ . '/apps/quiz/quizzes.php';
 require_once __DIR__ . '/apps/quiz/questions.php';
+require_once __DIR__ . '/apps/quiz/answer_banks.php';
 require_once __DIR__ . '/apps/quiz/attempt_presentation.php';
 require_once __DIR__ . '/apps/quiz/attempts.php';
 
@@ -144,6 +145,13 @@ if (is_string($path) && preg_match('#^/quizzes/([1-9][0-9]*)$#', $path, $quizMat
     if ($method === 'DELETE') {
         handleDeleteQuiz($quizId);
     }
+    respond(405, ['error' => 'Method not allowed']);
+}
+
+if (is_string($path) && preg_match('#^/quizzes/([1-9][0-9]*)/answer-banks/([a-zA-Z0-9_-]{1,64})$#', $path, $bankMatch)) {
+    $quizId = filter_var($bankMatch[1], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($quizId === false) respond(404, ['error' => 'Not found']);
+    if ($method === 'PUT' || $method === 'DELETE') handleWriteAnswerBank($quizId, $bankMatch[2], $method === 'DELETE');
     respond(405, ['error' => 'Method not allowed']);
 }
 

@@ -379,6 +379,7 @@ export function renderQuizEditor(app, { currentUser, requestJson, responseError,
         is_public: quiz.is_public,
         question_limit: quiz.question_limit,
         time_limit_seconds: quiz.time_limit_seconds,
+        answer_banks: questionsPayload.answer_banks,
         questions: questionsPayload.questions.map(({ template, prompt, config, time_limit_seconds }) => ({
           template, prompt, config, time_limit_seconds,
         })),

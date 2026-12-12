@@ -439,8 +439,26 @@ key to its local user. The API creates the local user on the first quiz create.
   missing or other account's quiz returns `404`.
 - `DELETE /api/quiz/quizzes/{quizId}` deletes an owned quiz and returns `204` with
   no body. Its questions are deleted too. A missing or other account's quiz returns `404`.
-- `GET /api/quiz/quizzes/{quizId}/questions` returns `{ "questions": [...] }` in
-  saved order. New questions appear last.
+- `GET /api/quiz/quizzes/{quizId}/questions` returns the editor’s `questions` in saved order
+  and `answer_banks` for this quiz. JSON and ZIP exports include both.
+- `PUT /api/quiz/quizzes/{quizId}/answer-banks/{bankId}` creates or replaces a
+  bank with a `name` (up to 100 bytes) and 2–100 text answers, such as
+  `{"name":"Colors","answers":[{"id":"r","text":"Red"},{"id":"b","text":"Blue"}]}`.
+  Bank and answer IDs are stable strings of 1–64 letters, digits, underscores,
+  or hyphens. Each answer allows 150 bytes. A quiz can hold up to 100 banks.
+- One-choice and multiple-choice questions can use
+  `{"answer_bank_id":"colors","correct_answer_ids":["r"]}` as their config.
+  Add `"incorrect_answer_ids":["b"]` to show only those incorrect answers.
+  Omitting this field includes every incorrect answer, including future additions
+  to the bank. Correct and incorrect IDs must be distinct and the question must
+  display at least two options. The editor’s random picker saves an explicit
+  selection for that question.
+  Bank edits update the choices for every linked question. Existing attempts keep
+  their original choices. Removing an answer marked correct by a linked question
+  returns `409`.
+- `DELETE /api/quiz/quizzes/{quizId}/answer-banks/{bankId}` removes an unused
+  bank. A linked bank returns `409`. Both bank operations return `answer_banks`
+  on success.
 - `POST /api/quiz/quizzes/{quizId}/questions` adds a question and returns it with
   HTTP `201`. Each quiz may have 100 questions; further creation returns `409`.
 - `PATCH /api/quiz/quizzes/{quizId}/questions/{questionId}` replaces a question's

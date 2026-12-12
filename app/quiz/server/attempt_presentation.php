@@ -28,6 +28,7 @@ function playQuestionConfig(string $template, array $config, int $questionId, bo
     if ($showSolution) return $config;
     unset($config['answer_image_id']);
     if (in_array($template, ['multiple_choice', 'one_choice'], true)) {
+        unset($config['answer_bank_id'], $config['correct_answer_ids'], $config['incorrect_answer_ids']);
         foreach ($config['options'] as &$option) unset($option['correct']);
         unset($option);
         if ($randomizeAnswers) {

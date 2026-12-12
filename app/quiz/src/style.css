@@ -262,6 +262,59 @@
   border-top: 1px solid var(--border);
 }
 
+.answer-banks {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.answer-bank-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.answer-bank-list:not(:empty) { margin-top: 8px; }
+.answer-banks .auth-button { min-width: 0; padding: 7px 12px; }
+.answer-bank-list button { max-width: 100%; overflow-wrap: anywhere; }
+.answer-banks .quiz-dialog form { gap: 10px; }
+.answer-banks .quiz-dialog .form-status:empty { display: none; }
+.answer-banks .field input { padding: 7px 10px; }
+.question-card-form [data-bank-field] {
+  grid-template-columns: auto minmax(0, 20rem);
+  align-items: center;
+  justify-content: start;
+}
+.quiz-editor-page [data-bank-field] select,
+.quiz-editor-page .bank-random-actions select {
+  min-width: 0;
+  height: 32px;
+  padding: 3px 27px 3px 8px;
+  background-position: right 6px center;
+  font-size: 14px;
+}
+.bank-answers { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.bank-choice-table { width: 100%; border-collapse: collapse; }
+.bank-choice-table :is(th, td) { padding: 3px 6px; text-align: center; font-size: 14px; }
+.bank-choice-table :is(th, td):first-child { text-align: left; overflow-wrap: anywhere; }
+.bank-choice-table th:not(:first-child) { width: 1%; }
+.bank-choice-table th { color: var(--text-grey); }
+.bank-choice-table td { border-top: 1px solid var(--border); }
+.bank-choice-table input { margin: 0; vertical-align: middle; accent-color: var(--accent); }
+.bank-choice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.bank-random-actions, .bank-random-actions .field { display: inline-flex; align-items: center; gap: 4px; }
+.bank-choice-actions .quiz-setting-toggle, .bank-random-actions .field {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.quiz-editor-page .bank-random-actions select { width: auto; }
+.bank-answers legend { margin-bottom: 8px; }
+.bank-answers [data-answers] { display: grid; gap: 8px; }
+.bank-answers .bank-answer-row,
+.bank-answers .question-row-placeholder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+
 .questions-heading {
   display: flex;
   align-items: center;

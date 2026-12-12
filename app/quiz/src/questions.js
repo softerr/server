@@ -1,3 +1,4 @@
+import { mountAnswerBanks } from './answer-banks.js'
 import { deleteIcon, moveDownIcon, moveUpIcon } from './icons.js'
 import { mountImageLibrary } from './images.js'
 import { questionTypes, templateHints, templateIcons } from './question-templates.js'
@@ -7,9 +8,11 @@ import { convertTemplateConfig } from './template-config.js'
 import { layoutCrossword } from './crossword-layout.js'
 
 let nextCorrectGroup = 0
+const createBankValue = ':create'
 
 export function mountQuestionEditor(app, section, quizId, { currentUser, requestJson, responseError, setStatus, onChange = () => {} }) {
   section.innerHTML = `
+    <section class="answer-banks" aria-label="Answer banks" hidden></section>
     <div class="questions-heading">
       <h2>Questions</h2>
     </div>
@@ -52,6 +55,15 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
   let reordering = false
   let loaded = false
   const cardControllers = new Map()
+
+  let banks = []
+  const bankEditor = mountAnswerBanks(section.querySelector('.answer-banks'), {
+    quizId, requestJson, responseError, setStatus,
+    onSaved(updated) {
+      banks = updated
+      for (const controller of cardControllers.values()) controller.refreshBanks()
+    },
+  })
 
   function updateList() {
     templateGrid.querySelectorAll('[data-new-template]').forEach((button) => {
@@ -108,6 +120,7 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
       <label class="field question-time-setting"><span>Time limit (seconds, optional)</span>
         <input data-time-limit type="number" min="1" max="86400" step="1" placeholder="No limit" />
       </label>
+      <label class="field" data-bank-field hidden><span>Answer bank</span><select data-bank></select></label>
       <div class="question-config-fields" data-config-fields></div>
       <div data-answer-image></div>
       <p class="form-status" data-card-status role="status" aria-live="polite"></p>
@@ -119,6 +132,7 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
     `
     card.append(form)
     const templateSelect = form.querySelector('[data-template]')
+    const bankSelect = form.querySelector('[data-bank]')
     const promptInput = form.querySelector('[data-prompt]')
     const status = form.querySelector('[data-card-status]')
     const saveButton = form.querySelector('[data-save]')
@@ -135,9 +149,33 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
     let saving = false
     let renderedTemplate = null
     const templateDrafts = new Map()
+    const bankDrafts = new Map()
+
+    function updateBankSelect(template, id) {
+      const choice = ['one_choice', 'multiple_choice'].includes(template)
+      form.querySelector('[data-bank-field]').hidden = !choice
+      bankSelect.replaceChildren(new Option('Custom answers', ''))
+      for (const bank of banks) bankSelect.add(new Option(bank.name, bank.id))
+      if (banks.length < 100) bankSelect.add(new Option('Create answer bank…', createBankValue))
+      const bank = choice && banks.find(item => item.id === id)
+      bankSelect.value = bank?.id ?? ''
+      return bank
+    }
+
+    function showConfig(template, config = {}) {
+      const bank = updateBankSelect(template, config.answer_bank_id)
+      renderConfig(form, template, config, imageLibrary, bank)
+    }
+
+    function refreshBanks() {
+      if (form.querySelector('[data-bank-id]')) showConfig(renderedTemplate, collectConfig(form, renderedTemplate))
+      else updateBankSelect(renderedTemplate)
+      updateSaveButton()
+    }
 
     function formSnapshot() {
-      return JSON.stringify([...form.querySelectorAll('input, textarea, select')].map((control) => [
+      const controls = [...form.querySelectorAll('input, textarea, select')].filter(control => !control.closest('[data-bank-id]'))
+      return JSON.stringify(controls.map(control => [
         control.value,
         control.type === 'checkbox' || control.type === 'radio' ? control.checked : null,
       ]))
@@ -155,6 +193,7 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
 
     function populate(question) {
       templateDrafts.clear()
+      bankDrafts.clear()
       card.dataset.questionId = question ? String(question.id) : ''
       templateSelect.value = question?.template ?? initialTemplate
       renderedTemplate = templateSelect.value
@@ -164,7 +203,7 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
         imageLibrary.createPicker('Question image', question?.config?.image_id))
       form.querySelector('[data-answer-image]').replaceChildren(
         imageLibrary.createPicker('Answer image', question?.config?.answer_image_id))
-      renderConfig(form, templateSelect.value, question?.config, imageLibrary)
+      showConfig(templateSelect.value, question?.config)
       resetButton.hidden = !question
       cancelButton.hidden = Boolean(question)
       deleteButton.hidden = !question
@@ -178,8 +217,32 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
       templateDrafts.set(renderedTemplate, previous)
       const next = templateSelect.value
       const config = convertTemplateConfig(renderedTemplate, next, previous, templateDrafts.get(next))
-      renderConfig(form, next, config, imageLibrary)
+      if (['one_choice', 'multiple_choice'].includes(next) && previous.answer_bank_id) {
+        if (previous.incorrect_answer_ids) {
+          config.incorrect_answer_ids = [...previous.incorrect_answer_ids]
+          if (next === 'one_choice') config.incorrect_answer_ids.push(...previous.correct_answer_ids.slice(1))
+        }
+        config.answer_bank_id = previous.answer_bank_id
+        config.correct_answer_ids = next === 'one_choice' ? previous.correct_answer_ids.slice(0, 1) : previous.correct_answer_ids
+      }
+      bankDrafts.clear()
+      showConfig(next, config)
       renderedTemplate = next
+    })
+    bankSelect.addEventListener('change', () => {
+      const current = collectConfig(form, renderedTemplate)
+      bankDrafts.set(current.answer_bank_id ?? '', current)
+      const id = bankSelect.value
+      if (id === createBankValue) {
+        bankSelect.value = current.answer_bank_id ?? ''
+        bankEditor.createBank(bankId => {
+          showConfig(renderedTemplate, { answer_bank_id: bankId })
+          onEdit()
+        })
+        return
+      }
+      const config = bankDrafts.get(id) ?? (id ? { answer_bank_id: id } : { options: current.options })
+      showConfig(renderedTemplate, config)
     })
     function onEdit() {
       setStatus(status, '')
@@ -230,6 +293,10 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
         setStatus(status, 'Choose at least one correct answer.', true)
         return null
       }
+      if (config.answer_bank_id && config.options.length < 2) {
+        setStatus(status, 'Select at least two answers to show.', true)
+        return null
+      }
       if (template === 'labeled_diagram') {
         if (!config.diagram_image_id) {
           setStatus(status, 'Choose a diagram image.', true)
@@ -250,6 +317,7 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
       const questionFields = currentQuestion()
       if (questionFields === null) return false
       const { template, prompt, config, time_limit_seconds } = questionFields
+      if (config.answer_bank_id) delete config.options
 
       saving = true
       saveButton.disabled = true
@@ -292,13 +360,22 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
       }
     }
     function isDirty() {
-      return savedQuestion === null || formSnapshot() !== savedSnapshot
+      if (savedQuestion === null || formSnapshot() !== savedSnapshot) return true
+      const choices = form.querySelector('[data-bank-id]')
+      if (!choices) return false
+      const saved = savedQuestion.config
+      const useAll = choices.querySelector('[data-all-incorrect]').checked
+      if (useAll !== (saved.incorrect_answer_ids == null)) return true
+      return [...choices.querySelectorAll('[data-bank-answer]')].some(input =>
+        input.checked !== saved.correct_answer_ids.includes(input.value))
+        || (!useAll && [...choices.querySelectorAll('[data-bank-incorrect]')].some(input =>
+          input.checked !== saved.incorrect_answer_ids.includes(input.value)))
     }
     form.addEventListener('submit', (event) => {
       event.preventDefault()
       if (!saveButton.disabled) void saveQuestion()
     })
-    cardControllers.set(card, { isDirty, isSaving: () => saving, save: saveQuestion,
+    cardControllers.set(card, { refreshBanks, isDirty, isSaving: () => saving, save: saveQuestion,
       preview: () => {
         const fields = currentQuestion()
         return fields === null ? null : { ...fields, id: savedQuestion?.id ?? null }
@@ -312,6 +389,8 @@ export function mountQuestionEditor(app, section, quizId, { currentUser, request
       setStatus(listStatus, responseError(response, payload), true)
       return
     }
+    banks = payload.answer_banks ?? []
+    bankEditor.showBanks(banks)
     questions = payload.questions
     questions.forEach((question) => list.append(createCard(question)))
     loaded = true
