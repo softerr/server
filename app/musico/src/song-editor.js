@@ -185,7 +185,8 @@ export function mountSongEditor(container, { requestJson, responseError, onSaved
     save.disabled = true
     try {
       if (pendingArtwork) {
-        const [response, payload] = await uploadMediaImage(pendingArtwork.blob, pendingArtwork.name)
+        const [response, payload] = await uploadMediaImage(pendingArtwork.blob, pendingArtwork.name,
+          '/api/media/images?kind=album_art')
         if (!response.ok) throw new Error(responseError(response, payload))
         artImageId = payload.id
         clearPendingArtwork()

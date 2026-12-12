@@ -3168,6 +3168,10 @@ paths:
         - apiBearer: []
         - mobileBearer: []
       parameters:
+        - name: kind
+          in: query
+          schema: {type: string, enum: [album_art]}
+          description: Mark a newly created personal image as Musico album art. Reused images keep their original classification.
         - name: for
           in: query
           schema: {type: string, pattern: '^[a-z][a-z0-9_]*$'}
@@ -3331,6 +3335,11 @@ paths:
       security:
         - sessionCookie: []
         - apiBearer: []
+      parameters:
+        - name: kind
+          in: query
+          schema: {type: string, enum: [album_art]}
+          description: Mark a newly created personal image as Musico album art. Reused images keep their original classification.
       requestBody:
         required: true
         content:
@@ -5381,6 +5390,9 @@ components:
         scope:
           type: string
           enum: [personal, shared]
+        is_album_art:
+          type: boolean
+          description: Returned by the personal and combined library lists. Older personal images without an upload origin are identified by their use as artwork on the user's Musico tracks.
         group_id:
           type: [integer, 'null']
           format: int64

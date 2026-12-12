@@ -1,4 +1,4 @@
-import { noImageIcon, pasteImageIcon, previewImageIcon, removeIcon, uploadImageIcon } from './icons.js'
+import { filterIcon, noImageIcon, pasteImageIcon, previewImageIcon, removeIcon, uploadImageIcon } from './icons.js'
 import { listMediaGroups, listMediaImages, mediaImageUrl, uploadMediaImage } from './media-client.js'
 import { matchesMediaFolder, updateMediaFolderOptions } from './media-folder-filter.js'
 import { createMediaThumbnailBatcher } from './media-thumbnails.js'
@@ -24,7 +24,8 @@ function isSupportedImage(file) {
 }
 
 export function createMediaPicker(section, { requestJson, responseError, setStatus = setPickerStatus,
-  onDelete = () => {}, onImages = () => {} }) {
+  onDelete = () => {}, onImages = () => {}, albumArtwork = false }) {
+  const uploadQuery = albumArtwork ? '?kind=album_art' : ''
   const dialog = document.createElement('dialog')
   dialog.className = 'image-library-dialog'
   dialog.innerHTML = `
@@ -50,12 +51,23 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
         </label>
       </div>
       <div class="image-library-toolbar">
+        <button type="button" class="auth-button auth-button-secondary" data-kind-filter aria-label="Filter" title="Filter">${filterIcon}</button>
+        <div class="image-library-kinds" popover role="group" aria-label="Image filters">
+          <label><input type="checkbox" data-show-album-art checked> Show album art</label>
+          <label><input type="checkbox" data-show-user-uploads checked> Show uploads</label>
+        </div>
         <button type="button" class="auth-button auth-button-secondary" data-upload aria-label="Upload image" title="Upload image">${uploadImageIcon}</button>
         <button type="button" class="auth-button auth-button-secondary" data-paste aria-label="Paste from clipboard" title="Paste from clipboard">${pasteImageIcon}</button>
         <button type="button" class="auth-button auth-button-secondary" data-no-image aria-label="No image" title="No image">${noImageIcon}</button>
       </div>
     </div>
-    <div class="image-library-grid"></div>
+    <div class="image-library-content">
+      <figure class="image-library-current" hidden>
+        <figcaption>Current image</figcaption>
+        <img alt="Selected image">
+      </figure>
+      <div class="image-library-grid"></div>
+    </div>
     <div class="image-library-footer">
       <p class="form-status" role="status" aria-live="polite"></p>
       <div class="image-library-footer-row">
@@ -108,6 +120,8 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
   section.append(dialog, previewDialog)
   const input = dialog.querySelector('[data-image-upload-input]')
   const grid = dialog.querySelector('.image-library-grid')
+  const currentFigure = dialog.querySelector('.image-library-current')
+  const currentImage = currentFigure.querySelector('img')
   const dropOverlay = dialog.querySelector('[data-drop-overlay]')
   const usage = dialog.querySelector('.image-library-usage')
   const usageBars = usage.querySelector('.image-library-usage-bars')
@@ -116,6 +130,17 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
   const filters = dialog.querySelector('.image-library-filters')
   const folderFilter = dialog.querySelector('.image-library-folder-filter')
   const folderSelect = dialog.querySelector('[data-image-folder]')
+  const kindFilters = dialog.querySelector('.image-library-kinds')
+  const filterButton = dialog.querySelector('[data-kind-filter]')
+  filterButton.popoverTargetElement = kindFilters
+  kindFilters.addEventListener('beforetoggle', (event) => {
+    if (event.newState !== 'open') return
+    const bounds = filterButton.getBoundingClientRect()
+    kindFilters.style.setProperty('--filter-left', `${bounds.left}px`)
+    kindFilters.style.setProperty('--filter-bottom', `${bounds.bottom}px`)
+  })
+  const showAlbumArt = kindFilters.querySelector('[data-show-album-art]')
+  const showUserUploads = kindFilters.querySelector('[data-show-user-uploads]')
   const searchLabel = dialog.querySelector('[data-search-label]')
   const description = dialog.querySelector('[data-library-description]')
   const sourceTabs = dialog.querySelectorAll('[data-source-tab]')
@@ -323,7 +348,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
       onDelete(image.id)
       images = images.filter((item) => item.id !== image.id)
       selectedIds.delete(image.id)
-      if (selectedId === image.id) selectedId = null
+      if (selectedId === image.id) setCurrentImage(null)
       render()
       if (await refresh()) setStatus(status, 'Image deleted.', false, true)
     } catch {
@@ -360,11 +385,12 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
   function setSourceMode(mode) {
     stopOnlineSearch()
     if (mode === 'online') stopImageLoads()
-    searchTerms[sourceMode] = search.value
     sourceMode = mode
     onlineResults = []
     search.value = searchTerms[mode]
     folderFilter.hidden = mode === 'online'
+    filterButton.hidden = mode === 'online'
+    if (filterButton.hidden) kindFilters.hidePopover()
     filters.classList.toggle('is-online', mode === 'online')
     searchLabel.textContent = mode === 'online' ? 'Search Wikimedia Commons' : 'Search images'
     search.placeholder = mode === 'online' ? 'Enter at least two characters' : 'Search by name'
@@ -406,7 +432,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
         choose.disabled = true
         setStatus(status, `Importing ${result.name}…`)
         try {
-          const [response, image] = await requestJson('POST', '/api/media/images/import', { id: result.id })
+          const [response, image] = await requestJson('POST', `/api/media/images/import${uploadQuery}`, { id: result.id })
           if (!dialog.open || version !== dialogVersion) return
           if (!response.ok) {
             setStatus(status, responseError(response, image), true)
@@ -419,7 +445,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
           if (!await refresh()) return
           if (onChooseMany) {
             selectedIds.add(image.id)
-            updateMultiSelection()
+            updateSelection()
             setStatus(status, 'Image added to your library.', false, true)
           } else chooseImage(image.id)
         } catch {
@@ -471,22 +497,30 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
     }, 350)
   }
 
-  function updateMultiSelection() {
+  function updateSelection() {
     addSelected.disabled = selectedIds.size === 0
     addSelected.textContent = selectedIds.size ? `Add ${selectedIds.size} image${selectedIds.size === 1 ? '' : 's'}` : 'Add images'
     for (const button of grid.querySelectorAll('[data-library-image-id]')) {
-      const selected = selectedIds.has(Number(button.dataset.libraryImageId))
+      const id = Number(button.dataset.libraryImageId)
+      const selected = onChooseMany ? selectedIds.has(id) : selectedId === id
       button.classList.toggle('is-selected', selected)
-      if (onChooseMany) button.setAttribute('aria-pressed', String(selected))
-      else button.removeAttribute('aria-pressed')
+      button.setAttribute('aria-pressed', String(selected))
     }
+  }
+
+  function setCurrentImage(id) {
+    selectedId = id
+    currentFigure.hidden = id === null
+    currentImage.alt = 'Selected image'
+    if (id === null) currentImage.removeAttribute('src')
+    else currentImage.src = imageUrl(id)
   }
 
   async function openLibrary(callback = null, many = null, currentId = null) {
     dialogVersion++
     onChoose = callback
     onChooseMany = many
-    selectedId = currentId
+    setCurrentImage(currentId)
     selectedIds.clear()
     selectionAnchor = null
     multiActions.hidden = !many
@@ -495,10 +529,17 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
     upload.title = many ? 'Upload images' : 'Upload image'
     dialog.querySelector('.image-library-heading h2').textContent = many ? 'Choose images' : 'Choose image'
     dialog.setAttribute('aria-label', many ? 'Choose images' : 'Choose image')
-    setSourceMode(sourceMode)
+    if (currentId !== null) {
+      searchTerms.local = ''
+      folderSelect.value = 'all'
+    }
+    setSourceMode(currentId !== null ? 'local' : sourceMode)
     setStatus(status, 'Loading images…')
     dialog.showModal()
-    await refresh()
+    if (await refresh() && currentId !== null) {
+      grid.querySelector('.image-library-choice.is-selected')?.closest('.image-library-item')
+        .scrollIntoView({ block: 'nearest' })
+    }
     if (dialog.open && sourceMode === 'online') searchOnline()
   }
 
@@ -516,6 +557,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
     }
     const query = search.value.trim().toLocaleLowerCase()
     const visibleImages = images.filter((image) => matchesMediaFolder(image, folderSelect.value)
+      && (image.is_album_art ? showAlbumArt.checked : image.scope === 'shared' || showUserUploads.checked)
       && (!query || image.name.toLocaleLowerCase().includes(query)))
     const visibleIds = new Set(visibleImages.map((image) => image.id))
     clearTimeout(loadTimer)
@@ -544,8 +586,6 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
         choose.setAttribute('aria-label', `Use ${image.name}`)
         choose.title = image.name
         choose.dataset.libraryImageId = String(image.id)
-        choose.classList.toggle('is-selected', !onChooseMany && image.id === selectedId)
-        if (!onChooseMany) choose.setAttribute('aria-pressed', String(image.id === selectedId))
         const preview = document.createElement('img')
         preview.alt = ''
         preview.dataset.libraryPreviewId = String(image.id)
@@ -563,7 +603,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
             } else if (selectedIds.has(image.id)) selectedIds.delete(image.id)
             else selectedIds.add(image.id)
             selectionAnchor = image.id
-            updateMultiSelection()
+            updateSelection()
             return
           }
           chooseImage(image.id)
@@ -597,10 +637,11 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
       const noResults = document.createElement('p')
       noResults.className = 'image-library-no-results'
       noResults.textContent = query ? 'No images match your search.'
+        : !showAlbumArt.checked || !showUserUploads.checked ? 'No images match these filters.'
         : folderSelect.value === 'all' ? 'No images available.' : 'No images in this folder.'
       grid.append(noResults)
     }
-    updateMultiSelection()
+    updateSelection()
     if (dialog.open) {
       const observePreviews = () => {
         for (const [id, preview] of visiblePreviews) {
@@ -635,6 +676,8 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
         return a.scope === 'personal' ? b.id - a.id : 0
       })
       onImages(images)
+      const current = images.find((image) => image.id === selectedId)
+      if (current) currentImage.alt = current.name
       if (groupResponse?.ok && Array.isArray(groupPayload?.groups)) {
         updateMediaFolderOptions(folderSelect, groupPayload.groups)
       }
@@ -659,13 +702,16 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
     if (!onChooseMany) chooseImage(null)
   })
   search.addEventListener('input', () => {
+    searchTerms[sourceMode] = search.value
     if (sourceMode === 'online') searchOnline()
     else render(true)
   })
-  folderSelect.addEventListener('change', () => {
+  function applyLibraryFilters() {
     selectionAnchor = null
     render()
-  })
+  }
+  folderSelect.addEventListener('change', applyLibraryFilters)
+  kindFilters.addEventListener('change', applyLibraryFilters)
   for (const tab of sourceTabs) {
     tab.addEventListener('click', () => setSourceMode(tab.dataset.sourceTab))
   }
@@ -681,7 +727,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
         const name = imageUploadName(file, index)
         if (dialog.open && version === dialogVersion) setStatus(status, `Uploading ${index + 1} of ${files.length}…`)
         try {
-          const [response, payload] = await uploadMediaImage(file, name)
+          const [response, payload] = await uploadMediaImage(file, name, `/api/media/images${uploadQuery}`)
           if (response.ok && Number.isInteger(payload?.id)) uploaded.push(payload.id)
           else failures.push(`${name}: ${responseError(response, payload)}`)
         } catch (error) {
@@ -698,7 +744,7 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
       if (!await refresh()) return
       if (onChooseMany) {
         for (const id of uploaded) selectedIds.add(id)
-        updateMultiSelection()
+        updateSelection()
         if (failures.length) setStatus(status, `${uploaded.length} ready. ${failures.slice(0, 3).join('; ')}`, true)
       } else if (uploaded.length) {
         chooseImage(uploaded[0])
@@ -825,6 +871,8 @@ export function createMediaPicker(section, { requestJson, responseError, setStat
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close())
   dialog.addEventListener('close', () => {
     if (dialog.open) return
+    kindFilters.hidePopover()
+    setCurrentImage(null)
     if (previewDialog.open) previewDialog.close()
     stopImageLoads()
     stopOnlineSearch()

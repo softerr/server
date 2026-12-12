@@ -375,7 +375,7 @@ test_musico_shared_track_playlists() {
     | base64 -d > "${art_file}"
   response="$(curl -sS -b "${cookie_file}" -H 'Content-Type: application/octet-stream' \
     -H 'X-Image-Name: album-art.png' --data-binary @"${art_file}" -w $'\n%{http_code}' \
-    "${API_TEST_BASE_URL%/}/api/media/images")"
+    "${API_TEST_BASE_URL%/}/api/media/images?kind=album_art")"
   art_id="$(jq -r '.id // empty' <<<"${response%$'\n'*}")"
   rm -f "${art_file}"
   if [[ "${response##*$'\n'}" != 201 || ! "${art_id}" =~ ^[1-9][0-9]*$ ]]; then
@@ -383,6 +383,11 @@ test_musico_shared_track_playlists() {
     fail_test "Musico artwork upload failed: ${response}"
     return 1
   fi
+  response="$(curl -fsS -b "${cookie_file}" "${API_TEST_BASE_URL%/}/api/media/images")"
+  jq -e --argjson id "${art_id}" '.images | any(.id == $id and .is_album_art == true)' <<<"${response}" >/dev/null \
+    || { fail_test "New artwork was missing its upload origin"; return 1; }
+  # Simulate an existing image uploaded before the library recorded its origin.
+  test_psql media "UPDATE public.image SET is_album_art = NULL WHERE id = ${art_id};" >/dev/null
   response="$(curl -sS -b "${cookie_file}" -X PATCH -H 'Content-Type: application/json' \
     -H "If-Match: \"v${track_version}\"" \
     --data "{\"title\":\"Edited song\",\"artist\":\"Test artist\",\"album\":\"Test album\",\"genre\":\"Rock\",\"art_image_id\":${art_id}}" \
@@ -397,7 +402,7 @@ test_musico_shared_track_playlists() {
   response="$(curl -sS -b "${cookie_file}" -w $'\n%{http_code}' \
     "${API_TEST_BASE_URL%/}/api/media/images")"
   if [[ "${response##*$'\n'}" != 200 ]] || ! jq -e --argjson id "${art_id}" \
-    '.images | any(.id == $id and .name == "Test artist - Test album.png")' \
+    '.images | any(.id == $id and .name == "Test artist - Test album.png" and .is_album_art == true)' \
     <<<"${response%$'\n'*}" >/dev/null; then
     rm -f "${cookie_file}" "${audio_file}"
     fail_test "Musico artwork was not named after its album: ${response}"

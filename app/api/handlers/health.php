@@ -51,7 +51,7 @@ function checkMediaReadiness(): void
         respond(503, ['status' => 'unavailable', 'error' => $mediaError]);
     }
     $mediaSchema = @pg_query($mediaDb, 'SELECT i.id, i.blob_id, i.owner_auth_user_id, i.uploaded_by_auth_user_id, i.group_id,
-            i.shared, i.original_name, b.sha256, b.mime_type, b.size_bytes,
+            i.shared, i.original_name, i.is_album_art, b.sha256, b.mime_type, b.size_bytes,
             b.thumbnail_mime_type
         FROM public.image i, public.image_blob b LIMIT 0');
     if ($mediaSchema === false) {

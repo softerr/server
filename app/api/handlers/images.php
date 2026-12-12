@@ -287,7 +287,7 @@ function mediaThumbnail(string $bytes, string $mime, int $width, int $height): a
 
 function saveMediaImage($db, int $authUserId, string $name, string $bytes,
     string $mime, int $width, int $height, ?array &$createdIds = null,
-    bool $reuseShared = true): array
+    bool $reuseShared = true, bool $isAlbumArt = false): array
 {
     $hash = hash('sha256', $bytes);
     $existing = mediaImageByHash($db, $authUserId, $hash, $reuseShared);
@@ -316,9 +316,9 @@ function saveMediaImage($db, int $authUserId, string $name, string $bytes,
     $blobId = mediaBlobId($db, $hash, $bytes, $mime, $width, $height);
 
     $insert = @pg_query_params($db,
-        'INSERT INTO public.image (blob_id, owner_auth_user_id, uploaded_by_auth_user_id, shared, original_name)
-         VALUES ($1, $2, $2, FALSE, $3) ON CONFLICT DO NOTHING',
-        [$blobId, $authUserId, $name]);
+        'INSERT INTO public.image (blob_id, owner_auth_user_id, uploaded_by_auth_user_id, shared, original_name, is_album_art)
+         VALUES ($1, $2, $2, FALSE, $3, $4) ON CONFLICT DO NOTHING',
+        [$blobId, $authUserId, $name, $isAlbumArt ? 't' : 'f']);
     if ($insert === false) respond(500, ['error' => 'Failed to save image']);
     $stored = @pg_query_params($db,
         'SELECT i.id, i.original_name, i.shared, i.group_id, b.mime_type, b.width, b.height,
@@ -339,7 +339,7 @@ function listMediaImages(bool $mineOnly): never
     $user = currentSessionUser();
     $db = connectMediaDb();
     $result = @pg_query_params($db,
-        'SELECT i.id, i.original_name, i.shared, i.group_id, b.mime_type, b.width, b.height,
+        'SELECT i.id, i.original_name, i.shared, i.group_id, i.is_album_art, b.mime_type, b.width, b.height,
                 b.size_bytes AS size_bytes,
                 s.source_page, s.creator, s.license_name, s.license_url, s.attribution
          FROM public.image i JOIN public.image_blob b ON b.id = i.blob_id
@@ -349,13 +349,27 @@ function listMediaImages(bool $mineOnly): never
         [$user['id'], $mineOnly ? 'true' : 'false']);
     if ($result === false) respond(500, ['error' => 'Failed to load images']);
     $images = [];
+    $legacyPositions = [];
     $usedBytes = 0;
     $personalCount = 0;
     while ($row = pg_fetch_assoc($result)) {
-        $images[] = publicMediaImage($row);
+        if ($row['is_album_art'] === null && $row['shared'] !== 't') {
+            $legacyPositions[(int) $row['id']] = count($images);
+        }
+        $images[] = publicMediaImage($row) + ['is_album_art' => $row['is_album_art'] === 't'];
         if ($row['shared'] !== 't') {
             $personalCount++;
             $usedBytes += (int) $row['size_bytes'];
+        }
+    }
+    if ($legacyPositions && isset(TOKEN_APPS['musico'])) {
+        $covers = @pg_query_params(connectAppDb('musico'),
+            'SELECT DISTINCT t.art_image_id FROM public.track t JOIN public."user" u ON u.id = t.user_id
+             WHERE u.auth_user_id = $1 AND t.art_image_id = ANY($2::bigint[])',
+            [$user['id'], '{' . implode(',', array_keys($legacyPositions)) . '}']);
+        if ($covers === false) respond(500, ['error' => 'Failed to identify album artwork']);
+        while ($cover = pg_fetch_assoc($covers)) {
+            $images[$legacyPositions[(int) $cover['art_image_id']]]['is_album_art'] = true;
         }
     }
     respond(200, [
@@ -415,7 +429,9 @@ function handleUploadImage(): never
     $lock = @pg_query_params($db, 'SELECT pg_advisory_xact_lock($1)', [$user['id']]);
     if ($lock === false) respond(500, ['error' => 'Failed to save image']);
     ensureMediaAccountActive((int) $user['id']);
-    $image = saveMediaImage($db, (int) $user['id'], $name, $bytes, $mime, $width, $height);
+    $isAlbumArt = ($_GET['kind'] ?? null) === 'album_art' || $forApp === 'musico' || isset($user['mobile_token']);
+    $image = saveMediaImage($db, (int) $user['id'], $name, $bytes, $mime, $width, $height,
+        isAlbumArt: $isAlbumArt);
     if ($serviceId !== null && @pg_query_params($db,
         'INSERT INTO public.api_token_image_access
             (service_auth_user_id, app, resource_id, image_id)

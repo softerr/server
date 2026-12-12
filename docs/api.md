@@ -480,6 +480,10 @@ key to its local user. The API creates the local user on the first quiz create.
   Question endpoints return `404` for quizzes or questions owned by another account.
 - `GET /api/media/images` lists reusable shared and personal images by filename
   (case-insensitive) within each group. `scope` is `shared` or `personal`.
+  `is_album_art` identifies Musico artwork. On uploads and Commons imports,
+  `?kind=album_art` marks a new personal image as artwork. Musico mobile and
+  `for=musico` uploads are marked automatically. Older personal images with
+  unknown origin count as artwork when linked to one of the user's tracks.
   Image metadata includes pixel `width` and `height` and stored `size_bytes`.
   Usage (`count` and `bytes`) and limits (`count`, `bytes`, and
   `per_image_bytes`) apply to personal images only.

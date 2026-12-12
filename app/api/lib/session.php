@@ -174,6 +174,7 @@ function currentMobileTokenUser(string $authorization): array
              OR last_used_at < CURRENT_TIMESTAMP - INTERVAL \'5 minutes\')',
         [hash('sha256', $match[1])]);
     header('Cache-Control: private, no-store');
+    $user['mobile_token'] = true;
     return $user;
 }
 

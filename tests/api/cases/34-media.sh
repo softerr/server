@@ -169,7 +169,7 @@ test_shared_media_across_users_and_quizzes() (
         'Fixture creator / CC BY 4.0');" >/dev/null
   response="$(curl -sS -b "$admin_cookie" "${API_TEST_BASE_URL%/}/api/media/my-images")"
   jq -e --argjson id "$shared_id" --argjson bytes "$(wc -c < "$png_file")" \
-    '.usage.count == 1 and any(.images[]; .id == $id and .scope == "personal"
+    '.usage.count == 1 and any(.images[]; .id == $id and .scope == "personal" and .is_album_art == false
       and .width == 1 and .height == 1 and .size_bytes == $bytes
       and .source.creator == "Fixture creator" and .source.license == "CC BY 4.0")' <<<"$response" >/dev/null \
     || { fail_test "admin personal upload missing from media list: ${response}"; return 1; }

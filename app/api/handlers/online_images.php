@@ -156,7 +156,7 @@ function handleImportOnlineImage(): never
     }
     ensureMediaAccountActive((int) $user['id']);
     $image = saveMediaImage($db, (int) $user['id'], $name, $bytes, $mime, $width, $height,
-        reuseShared: false);
+        reuseShared: false, isAlbumArt: ($_GET['kind'] ?? null) === 'album_art');
     if ($image['scope'] === 'personal') {
         saveMediaSource($db, $image['id'], [
             'page' => $sourcePage, 'creator' => $creator, 'license' => $license,

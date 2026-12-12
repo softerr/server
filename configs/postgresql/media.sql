@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS public.image (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS image_shared_blob_idx
     ON public.image (blob_id) WHERE shared = TRUE;
+-- Older personal images have no recorded upload origin.
+ALTER TABLE public.image ADD COLUMN IF NOT EXISTS is_album_art BOOLEAN;
 CREATE INDEX IF NOT EXISTS image_owner_id_idx
     ON public.image (owner_auth_user_id, id DESC);
 CREATE INDEX IF NOT EXISTS image_uploaded_by_id_idx
