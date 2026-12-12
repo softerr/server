@@ -1718,7 +1718,7 @@
 .is-game-show .play-prompt h2 {
   max-width: 28ch;
   margin: 0 auto 30px;
-  font-size: clamp(27px, 3.5vw, 44px);
+  font-size: clamp(23px, 2.9vw, 36px);
   font-weight: 800;
 }
 .is-game-show .play-prompt > .play-rich { display: flex; justify-content: center; }
